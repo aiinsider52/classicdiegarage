@@ -280,6 +280,13 @@ if (isServerless) {
   }));
 }
 
+app.use((req, res, next) => {
+  if (req.method === "GET" && req.accepts("html")) {
+    return res.status(404).sendFile(path.join(publicDir, "404.html"));
+  }
+  next();
+});
+
 app.use((error, _, res, next) => {
   if (res.headersSent) return next(error);
   console.error(error);

@@ -1,3 +1,24 @@
+if (document.body.classList.contains("monolith-page")) {
+  let publicHeader = document.querySelector(".page-header, .header, .detail-header");
+  if (!publicHeader) {
+    publicHeader = document.createElement("header");
+    document.body.prepend(publicHeader);
+  }
+  publicHeader.classList.add("page-header", "monolith-site-header");
+  publicHeader.innerHTML = `
+    <a class="logo" href="/" aria-label="Classic Car die Garage Startseite">
+      <span class="logo-mark">DG</span>
+      <span><strong>Die Garage</strong><small>Classic & Modern</small></span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <a href="/leistungen.html">Leistungen</a>
+      <a href="/fahrzeuge.html">Fahrzeuge</a>
+      <a href="/ankauf.html">Auto verkaufen</a>
+      <a href="/ueber-uns.html">Über uns</a>
+      <a class="nav-cta" href="/termin.html">Termin buchen</a>
+    </nav>`;
+}
+
 const footer = document.querySelector(".site-footer") || (() => {
   const element = document.createElement("footer");
   element.className = "site-footer";
@@ -36,9 +57,10 @@ if (stickyHeader) {
   updateHeader();
   window.addEventListener("scroll", updateHeader, { passive: true });
 
-  const currentPath = location.pathname.replace(/\/$/, "") || "/";
+  const normalizePath = (path) => path.replace(/\.html$/, "").replace(/\/$/, "") || "/";
+  const currentPath = normalizePath(location.pathname);
   stickyHeader.querySelectorAll("nav a[href]").forEach((link) => {
-    const linkPath = new URL(link.href, location.origin).pathname.replace(/\/$/, "") || "/";
+    const linkPath = normalizePath(new URL(link.href, location.origin).pathname);
     if (linkPath === currentPath) link.setAttribute("aria-current", "page");
   });
 }
