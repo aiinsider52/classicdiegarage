@@ -10,19 +10,19 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; color: var(--ink); background: var(--cream); font-family: "DM Sans", sans-serif; }
+body { margin: 0; color: var(--ink); background: var(--cream); font-family: "Archivo", sans-serif; }
 a { color: inherit; text-decoration: none; }
 img { width: 100%; height: 100%; object-fit: cover; display: block; }
 button, input, textarea { font: inherit; }
 
-.topline { height: 31px; padding: 0 4vw; display: flex; align-items: center; justify-content: space-between; background: var(--ink); color: #d9d3c6; font: 600 10px/1 "DM Sans"; letter-spacing: .17em; text-transform: uppercase; }
+.topline { height: 31px; padding: 0 4vw; display: flex; align-items: center; justify-content: space-between; background: var(--ink); color: #d9d3c6; font: 600 10px/1 "Archivo"; letter-spacing: .17em; text-transform: uppercase; }
 .header { height: 84px; padding: 0 4vw; display: flex; align-items: center; justify-content: space-between; background: var(--paper); border-bottom: 1px solid rgba(16,20,16,.12); position: relative; z-index: 20; }
 .logo { display: flex; align-items: center; gap: 11px; text-transform: uppercase; }
-.logo-mark { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--ink); border-radius: 50%; font: 700 15px "Barlow Condensed"; letter-spacing: -.04em; }
+.logo-mark { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--ink); border-radius: 50%; font: 700 15px "Archivo"; letter-spacing: -.04em; }
 .logo strong, .logo small { display: block; }
-.logo strong { font: 700 19px/1 "Barlow Condensed"; letter-spacing: .09em; }
-.logo small { margin-top: 4px; font: 600 8px/1 "DM Sans"; letter-spacing: .18em; }
-nav { display: flex; align-items: center; gap: 32px; font: 600 11px "DM Sans"; text-transform: uppercase; letter-spacing: .1em; }
+.logo strong { font: 700 19px/1 "Archivo"; letter-spacing: .09em; }
+.logo small { margin-top: 4px; font: 600 8px/1 "Archivo"; letter-spacing: .18em; }
+nav { display: flex; align-items: center; gap: 32px; font: 600 11px "Archivo"; text-transform: uppercase; letter-spacing: .1em; }
 nav a:not(.nav-cta):hover { color: #627165; }
 .nav-cta { padding: 13px 18px; border: 1px solid var(--ink); transition: .25s; }
 .nav-cta:hover { background: var(--ink); color: white; }
@@ -31,34 +31,34 @@ nav a:not(.nav-cta):hover { color: #627165; }
 .hero { min-height: calc(100vh - 115px); position: relative; background: url("assets/hero.jpg") center/cover; color: white; display: flex; align-items: center; padding: 8vw 8vw 10vw; }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,12,9,.9) 0%, rgba(8,12,9,.3) 62%, rgba(8,12,9,.58) 100%); }
 .hero-content { position: relative; max-width: 810px; }
-.eyebrow { margin: 0 0 20px; color: #d7c899; font: 600 10px "DM Sans"; letter-spacing: .24em; text-transform: uppercase; }
+.eyebrow { margin: 0 0 20px; color: #d7c899; font: 600 10px "Archivo"; letter-spacing: .24em; text-transform: uppercase; }
 .eyebrow.dark { color: #716b5e; }
 h1, h2, h3, p { margin-top: 0; }
-h1 { margin-bottom: 24px; font: 600 clamp(60px, 9.3vw, 142px)/.81 "Barlow Condensed"; text-transform: uppercase; letter-spacing: -.045em; }
-h1 em, h2 em { font-family: "Playfair Display"; font-weight: 600; text-transform: none; }
+h1 { margin-bottom: 24px; font: 600 clamp(60px, 9.3vw, 142px)/.81 "Archivo"; text-transform: uppercase; letter-spacing: -.045em; }
+h1 em, h2 em { font-family: "Archivo"; font-weight: 600; text-transform: none; }
 .hero-copy { max-width: 520px; margin-bottom: 35px; color: #deddd7; font-size: 15px; line-height: 1.7; }
 .hero-actions { display: flex; align-items: center; gap: 30px; }
-.button { border: 0; display: inline-block; padding: 16px 23px; font: 600 10px "DM Sans"; text-transform: uppercase; letter-spacing: .13em; cursor: pointer; transition: .25s; }
+.button { border: 0; display: inline-block; padding: 16px 23px; font: 600 10px "Archivo"; text-transform: uppercase; letter-spacing: .13em; cursor: pointer; transition: .25s; }
 .button-light { color: var(--ink); background: var(--paper); }
 .button-light:hover { background: white; transform: translateY(-2px); }
 .button-dark { color: white; background: var(--forest); }
 .button-dark:hover { background: var(--ink); transform: translateY(-2px); }
-.text-link { font: 600 10px "DM Sans"; text-transform: uppercase; letter-spacing: .13em; }
+.text-link { font: 600 10px "Archivo"; text-transform: uppercase; letter-spacing: .13em; }
 .text-link span { margin-left: 8px; color: var(--brass); }
 .car-passport { width: 250px; position: absolute; right: 5vw; bottom: 7vw; padding: 22px; color: var(--ink); background: rgba(235,230,218,.94); backdrop-filter: blur(8px); border-top: 3px solid var(--brass); }
-.passport-label { font: 600 8px "DM Sans"; text-transform: uppercase; letter-spacing: .18em; color: #696459; }
-.car-passport strong { display: block; margin: 10px 0 18px; font: 600 25px/1.05 "Barlow Condensed"; text-transform: uppercase; }
+.passport-label { font: 600 8px "Archivo"; text-transform: uppercase; letter-spacing: .18em; color: #696459; }
+.car-passport strong { display: block; margin: 10px 0 18px; font: 600 25px/1.05 "Archivo"; text-transform: uppercase; }
 .car-passport dl { margin: 0 0 18px; border-top: 1px solid var(--line); }
 .car-passport dl div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 9px; }
 .car-passport dt { color: #736e62; text-transform: uppercase; }
 .car-passport dd { margin: 0; font-weight: 600; }
-.car-passport a { font: 600 9px "DM Sans"; text-transform: uppercase; letter-spacing: .1em; }
-.scroll-hint { position: absolute; left: 4vw; bottom: 33px; font: 600 8px "DM Sans"; text-transform: uppercase; letter-spacing: .18em; writing-mode: vertical-rl; }
+.car-passport a { font: 600 9px "Archivo"; text-transform: uppercase; letter-spacing: .1em; }
+.scroll-hint { position: absolute; left: 4vw; bottom: 33px; font: 600 8px "Archivo"; text-transform: uppercase; letter-spacing: .18em; writing-mode: vertical-rl; }
 .scroll-hint span { margin-top: 12px; color: var(--brass); }
 
 .section-pad { padding: 110px 8vw; }
 .intro { display: grid; grid-template-columns: 1.5fr 1fr; gap: 10vw; align-items: end; }
-.section-heading h2, .buy-copy h2, .contact h2 { margin-bottom: 0; font: 600 clamp(42px, 5.4vw, 80px)/.98 "Barlow Condensed"; text-transform: uppercase; letter-spacing: -.035em; }
+.section-heading h2, .buy-copy h2, .contact h2 { margin-bottom: 0; font: 600 clamp(42px, 5.4vw, 80px)/.98 "Archivo"; text-transform: uppercase; letter-spacing: -.035em; }
 .intro-copy { max-width: 450px; }
 .intro-copy p, .story-copy > p, .buy-copy > p { color: #66665f; font-size: 14px; line-height: 1.8; }
 .dark-link { display: inline-block; margin-top: 15px; padding-bottom: 5px; border-bottom: 1px solid var(--ink); }
@@ -68,10 +68,10 @@ h1 em, h2 em { font-family: "Playfair Display"; font-weight: 600; text-transform
 .service-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(9,13,10,.87), rgba(9,13,10,.1)); transition: .35s; }
 .service-card:hover::before { background: linear-gradient(0deg, rgba(9,13,10,.94), rgba(9,13,10,.24)); }
 .service-card > * { position: relative; }
-.service-card > span { color: #ddd6c4; font: 600 10px "DM Sans"; letter-spacing: .16em; }
-.service-card h3 { max-width: 470px; margin-bottom: 12px; font: 600 clamp(30px, 3.5vw, 52px)/1 "Barlow Condensed"; text-transform: uppercase; }
+.service-card > span { color: #ddd6c4; font: 600 10px "Archivo"; letter-spacing: .16em; }
+.service-card h3 { max-width: 470px; margin-bottom: 12px; font: 600 clamp(30px, 3.5vw, 52px)/1 "Archivo"; text-transform: uppercase; }
 .service-card p:not(.eyebrow) { max-width: 480px; color: #d3d3cc; font-size: 12px; line-height: 1.65; }
-.service-card a { font: 600 9px "DM Sans"; text-transform: uppercase; letter-spacing: .12em; }
+.service-card a { font: 600 9px "Archivo"; text-transform: uppercase; letter-spacing: .12em; }
 .service-main { grid-row: 1 / 3; background-image: url("assets/mechanic.jpg"); }
 .service-restoration { background-image: url("assets/garage-workshop-oldtimer-lifts.jpg"); }
 .service-care { background-image: url("assets/care.jpg"); }
@@ -79,7 +79,7 @@ h1 em, h2 em { font-family: "Playfair Display"; font-weight: 600; text-transform
 .inventory { background: var(--paper); }
 .inventory-top { display: flex; justify-content: space-between; align-items: end; margin-bottom: 50px; }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; }
-.filters button { padding: 9px 13px; border: 1px solid var(--line); background: transparent; color: #57584f; cursor: pointer; font: 600 9px "DM Sans"; text-transform: uppercase; letter-spacing: .1em; }
+.filters button { padding: 9px 13px; border: 1px solid var(--line); background: transparent; color: #57584f; cursor: pointer; font: 600 9px "Archivo"; text-transform: uppercase; letter-spacing: .1em; }
 .filters button.active { background: var(--ink); color: white; }
 .car-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
 .car-card { transition: .25s; }
@@ -88,20 +88,20 @@ h1 em, h2 em { font-family: "Playfair Display"; font-weight: 600; text-transform
 .car-image { height: 350px; position: relative; overflow: hidden; background: #bbb; }
 .car-image img { transition: .5s; }
 .car-card:hover img { transform: scale(1.035); }
-.car-image span { position: absolute; left: 12px; top: 12px; padding: 7px 10px; color: white; background: rgba(18,27,21,.85); font: 600 8px "DM Sans"; text-transform: uppercase; letter-spacing: .12em; }
+.car-image span { position: absolute; left: 12px; top: 12px; padding: 7px 10px; color: white; background: rgba(18,27,21,.85); font: 600 8px "Archivo"; text-transform: uppercase; letter-spacing: .12em; }
 .car-info { padding: 18px 0; border-bottom: 1px solid var(--line); }
 .car-info p { margin-bottom: 6px; color: #777468; font-size: 9px; text-transform: uppercase; letter-spacing: .12em; }
-.car-info h3 { margin-bottom: 14px; font: 600 27px "Barlow Condensed"; text-transform: uppercase; }
+.car-info h3 { margin-bottom: 14px; font: 600 27px "Archivo"; text-transform: uppercase; }
 .car-info strong { font-size: 11px; letter-spacing: .06em; }
 .inventory-button { display: table; margin: 44px auto 0; }
 
 .buy-section { padding: 110px 8vw; display: grid; grid-template-columns: 1fr 1fr; gap: 9vw; color: white; background: var(--forest); }
 .buy-copy > p { max-width: 550px; margin-top: 25px; color: #bac1bb; }
 .buy-copy ul { list-style: none; margin: 45px 0 0; padding: 0; border-top: 1px solid rgba(255,255,255,.16); }
-.buy-copy li { padding: 17px 0; border-bottom: 1px solid rgba(255,255,255,.16); font: 500 11px "DM Sans"; text-transform: uppercase; letter-spacing: .1em; }
+.buy-copy li { padding: 17px 0; border-bottom: 1px solid rgba(255,255,255,.16); font: 500 11px "Archivo"; text-transform: uppercase; letter-spacing: .1em; }
 .buy-copy li span { margin-right: 25px; color: var(--brass); }
 .sell-form { padding: 38px; color: var(--ink); background: var(--paper); }
-.sell-form h3 { font: 600 37px "Barlow Condensed"; text-transform: uppercase; }
+.sell-form h3 { font: 600 37px "Archivo"; text-transform: uppercase; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
 .sell-form label { display: block; margin-bottom: 15px; color: #636358; font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
 .sell-form input, .sell-form textarea, .sell-form select { width: 100%; margin-top: 7px; padding: 12px 0; border: 0; border-bottom: 1px solid #a8a397; outline: 0; resize: vertical; background: transparent; color: var(--ink); font-size: 12px; }
@@ -113,15 +113,15 @@ h1 em, h2 em { font-family: "Playfair Display"; font-weight: 600; text-transform
 
 .story { display: grid; grid-template-columns: 1fr .85fr; gap: 9vw; align-items: center; }
 .story-image { height: 600px; position: relative; }
-.story-image span { width: 95px; height: 95px; position: absolute; right: -35px; bottom: 38px; display: grid; place-items: center; border-radius: 50%; background: var(--forest); color: white; font: 600 12px "Barlow Condensed"; text-transform: uppercase; letter-spacing: .07em; transform: rotate(-10deg); }
-.story-copy h2 { margin-bottom: 28px; font: 600 clamp(40px, 5vw, 72px)/1 "Barlow Condensed"; text-transform: uppercase; }
-.story-copy blockquote { margin: 38px 0 12px; padding-top: 28px; border-top: 1px solid var(--line); font: italic 600 22px/1.45 "Playfair Display"; }
+.story-image span { width: 95px; height: 95px; position: absolute; right: -35px; bottom: 38px; display: grid; place-items: center; border-radius: 50%; background: var(--forest); color: white; font: 600 12px "Archivo"; text-transform: uppercase; letter-spacing: .07em; transform: rotate(-10deg); }
+.story-copy h2 { margin-bottom: 28px; font: 600 clamp(40px, 5vw, 72px)/1 "Archivo"; text-transform: uppercase; }
+.story-copy blockquote { margin: 38px 0 12px; padding-top: 28px; border-top: 1px solid var(--line); font: italic 600 22px/1.45 "Archivo"; }
 .signature { font-size: 10px !important; text-transform: uppercase; letter-spacing: .1em; }
 
 .faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: 8vw; background: var(--paper); }
 .faq-list { border-top: 1px solid var(--line); }
 details { border-bottom: 1px solid var(--line); }
-summary { padding: 24px 0; display: flex; justify-content: space-between; cursor: pointer; list-style: none; font: 600 16px "Barlow Condensed"; text-transform: uppercase; letter-spacing: .03em; }
+summary { padding: 24px 0; display: flex; justify-content: space-between; cursor: pointer; list-style: none; font: 600 16px "Archivo"; text-transform: uppercase; letter-spacing: .03em; }
 summary span { color: var(--brass); font-size: 20px; }
 details p { margin: 0 0 24px; color: #66665e; font-size: 12px; line-height: 1.7; }
 
@@ -131,13 +131,13 @@ details p { margin: 0 0 24px; color: #66665e; font-size: 12px; line-height: 1.7;
 .contact-details span { display: block; margin-bottom: 10px; color: #d8c796; font-size: 8px; text-transform: uppercase; letter-spacing: .15em; }
 .site-footer { display:block; padding:0; color:#c2c3be; background:#111310; border-top:0; font-size:11px; text-transform:none; letter-spacing:0; }
 .footer-cta { min-height:380px; padding:70px 6vw; display:grid; grid-template-columns:1.4fr .45fr .6fr; gap:6vw; align-items:end; border-bottom:1px solid rgba(255,255,255,.14); }
-.footer-cta h2 { margin:0; color:white; font:600 clamp(55px,8vw,125px)/.78 "Barlow Condensed"; text-transform:uppercase; letter-spacing:-.06em; }
-.footer-cta h2 em { color:var(--brass); font-family:"Playfair Display"; text-transform:none; }
+.footer-cta h2 { margin:0; color:white; font:600 clamp(55px,8vw,125px)/.78 "Archivo"; text-transform:uppercase; letter-spacing:-.06em; }
+.footer-cta h2 em { color:var(--brass); font-family:"Archivo"; text-transform:none; }
 .footer-rating { display:grid; align-content:end; }
-.footer-rating strong { color:white; font:700 65px/.8 "Barlow Condensed"; }
+.footer-rating strong { color:white; font:700 65px/.8 "Archivo"; }
 .footer-rating span { margin:14px 0 6px; color:var(--brass); letter-spacing:.12em; }
 .footer-rating small { color:#8b8e87; font-size:8px; text-transform:uppercase; letter-spacing:.14em; }
-.footer-call { padding-bottom:12px; display:flex; justify-content:space-between; color:white; border-bottom:1px solid #777; font:600 18px "Barlow Condensed"; letter-spacing:.03em; }
+.footer-call { padding-bottom:12px; display:flex; justify-content:space-between; color:white; border-bottom:1px solid #777; font:600 18px "Archivo"; letter-spacing:.03em; }
 .footer-call span { color:var(--brass); }
 .footer-grid { padding:55px 6vw; display:grid; grid-template-columns:1.4fr repeat(3,1fr); gap:6vw; border-bottom:1px solid rgba(255,255,255,.14); }
 .footer-grid>div { display:flex; flex-direction:column; align-items:flex-start; gap:10px; }
@@ -207,8 +207,8 @@ body { background: var(--cream); }
 .ignition { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; align-content: center; gap: 22px; color: white; background: #080807; animation: ignition-out .8s cubic-bezier(.76,0,.24,1) 1.45s forwards; }
 .ignition-ring { width: 104px; height: 104px; border: 1px solid #44433d; border-radius: 50%; display: grid; place-items: center; position: relative; }
 .ignition-ring::before { content: ""; position: absolute; inset: 7px; border-radius: inherit; border: 2px dashed var(--brass); animation: crank .9s cubic-bezier(.3,.7,.3,1) forwards; }
-.ignition-ring span { font: 700 24px "Barlow Condensed"; letter-spacing: -.08em; }
-.ignition p { color: #88877f; font: 600 8px "DM Sans"; letter-spacing: .3em; text-transform: uppercase; }
+.ignition-ring span { font: 700 24px "Archivo"; letter-spacing: -.08em; }
+.ignition p { color: #88877f; font: 600 8px "Archivo"; letter-spacing: .3em; text-transform: uppercase; }
 @keyframes crank { to { transform: rotate(520deg); } }
 @keyframes ignition-out { to { visibility: hidden; transform: translateY(-100%); } }
 
@@ -247,7 +247,7 @@ h1 em { position: relative; z-index: 2; display: inline-block; margin-left: 23vw
 .dial { position: absolute; inset: 8%; border: 1px dashed rgba(255,255,255,.25); border-radius: 50%; animation: dial-breathe 3.4s ease-in-out infinite; }
 .dial::before, .dial::after { content: ""; position: absolute; inset: 14%; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; }
 .dial::after { inset: 28%; }
-.tick { width:24px;height:24px;position:absolute;z-index:2;display:grid;place-items:center;border-radius:50%;color:#767873;font:600 13px "Barlow Condensed";transform:translate(-50%,-50%);transition:color .18s,background .18s,box-shadow .18s,transform .18s; }
+.tick { width:24px;height:24px;position:absolute;z-index:2;display:grid;place-items:center;border-radius:50%;color:#767873;font:600 13px "Archivo";transform:translate(-50%,-50%);transition:color .18s,background .18s,box-shadow .18s,transform .18s; }
 .tick.passed { color:var(--brass); }
 .tick.current { color:white;background:var(--brass);box-shadow:0 0 0 5px rgba(217,54,24,.14),0 0 18px rgba(217,54,24,.55);transform:translate(-50%,-50%) scale(1.15); }
 .dial-marks,.dial-progress,.red-zone { position:absolute; inset:-1px; border-radius:50%; transform:rotate(35deg); }
@@ -261,23 +261,23 @@ h1 em { position: relative; z-index: 2; display: inline-block; margin-left: 23vw
 .needle::after { content:""; width:18%; height:1px; position:absolute; left:-18%; top:1px; background:var(--ink); opacity:.55; }
 .dial-hub { width:28px;height:28px;position:absolute;z-index:4;left:50%;top:50%;border:6px solid rgba(255,255,255,.8);border-radius:50%;background:var(--brass);box-shadow:0 0 0 8px rgba(255,59,24,.15),0 0 calc(20px + 35px * var(--rpm-power)) rgba(255,59,24,.75);transform:translate(-50%,-50%) scale(calc(1 + .08 * var(--rpm-power))); }
 .rpm-readout { position:absolute;left:-7%;top:62%;display:grid;justify-items:start; padding:8px 12px; border-left:2px solid var(--brass); background:rgba(250,249,245,.5); backdrop-filter:blur(4px); }
-.rpm-readout strong { font:700 30px/.9 "Barlow Condensed";letter-spacing:.05em;font-variant-numeric:tabular-nums; }
-.rpm-readout small { margin-top:5px;color:#777;font:600 7px "DM Sans";letter-spacing:.2em; }
+.rpm-readout strong { font:700 30px/.9 "Archivo";letter-spacing:.05em;font-variant-numeric:tabular-nums; }
+.rpm-readout small { margin-top:5px;color:#777;font:600 7px "Archivo";letter-spacing:.2em; }
 @keyframes orbit-spin{to{transform:rotate(360deg)}}@keyframes dial-breathe{50%{transform:scale(1.012)}}
-.hero-ghost { position: absolute; right: -1vw; bottom: -5vw; z-index: -1; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.12); font: 700 18vw/.65 "Barlow Condensed"; text-align: right; letter-spacing: -.08em; }
+.hero-ghost { position: absolute; right: -1vw; bottom: -5vw; z-index: -1; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.12); font: 700 18vw/.65 "Archivo"; text-align: right; letter-spacing: -.08em; }
 .scroll-hint { left: 4vw; bottom: 5vw; }
 
-.marquee { padding: 15px 0 14px; overflow: hidden; color: var(--ink); background: var(--brass); font: 700 13px "Barlow Condensed"; text-transform: uppercase; letter-spacing: .16em; white-space: nowrap; transform: rotate(-1.4deg) scale(1.03); position: relative; z-index: 5; }
+.marquee { padding: 15px 0 14px; overflow: hidden; color: var(--ink); background: var(--brass); font: 700 13px "Archivo"; text-transform: uppercase; letter-spacing: .16em; white-space: nowrap; transform: rotate(-1.4deg) scale(1.03); position: relative; z-index: 5; }
 .marquee div { width: max-content; animation: ticker 18s linear infinite; }
 @keyframes ticker { to { transform: translateX(-50%); } }
 
 .section-pad { padding: 145px 6vw; }
 .intro { min-height: 700px; position: relative; grid-template-columns: 1.6fr .65fr; align-items: center; background: var(--cream); }
-.intro::before { content: "KEEP IT MOVING"; position: absolute; right: -2vw; bottom: -4vw; color: rgba(10,10,9,.045); font: 700 17vw "Barlow Condensed"; letter-spacing: -.07em; white-space: nowrap; }
+.intro::before { content: "KEEP IT MOVING"; position: absolute; right: -2vw; bottom: -4vw; color: rgba(10,10,9,.045); font: 700 17vw "Archivo"; letter-spacing: -.07em; white-space: nowrap; }
 .section-heading h2, .buy-copy h2, .contact h2 { font-size: clamp(58px,8vw,125px); line-height: .82; letter-spacing: -.065em; }
 .section-heading h2 em { color: var(--brass); }
 .intro-copy { position: relative; padding: 30px 0 30px 35px; border-left: 1px solid #888; }
-.intro-number { position: absolute; left: -10px; top: -48px; color: var(--brass); font: 700 11px "DM Sans"; letter-spacing: .18em; }
+.intro-number { position: absolute; left: -10px; top: -48px; color: var(--brass); font: 700 11px "Archivo"; letter-spacing: .18em; }
 
 .services { min-height: 850px; grid-template-columns: 1.35fr 1fr; gap: 2px; background: var(--ink); }
 .service-card { min-height: 425px; padding: 55px; filter: grayscale(1); transition: filter .45s, transform .45s; }
@@ -303,7 +303,7 @@ h1 em { position: relative; z-index: 2; display: inline-block; margin-left: 23vw
 .inventory-button { color: var(--ink); background: white; }
 
 .buy-section { position: relative; overflow: hidden; background: var(--brass); color: var(--ink); }
-.buy-section::before { content: "WANTED"; position: absolute; left: -3vw; bottom: -11vw; color: transparent; -webkit-text-stroke: 1px rgba(10,10,9,.22); font: 700 24vw "Barlow Condensed"; letter-spacing: -.08em; }
+.buy-section::before { content: "WANTED"; position: absolute; left: -3vw; bottom: -11vw; color: transparent; -webkit-text-stroke: 1px rgba(10,10,9,.22); font: 700 24vw "Archivo"; letter-spacing: -.08em; }
 .buy-copy, .sell-form { position: relative; z-index: 1; }
 .buy-copy .eyebrow, .buy-copy li span { color: var(--ink); }
 .buy-copy > p { color: #32130d; }
@@ -395,10 +395,10 @@ footer { background: var(--ink); }
 .detail-overlay { position: absolute; z-index: 2; left: 5vw; right: 5vw; bottom: 5vw; }
 .detail-overlay h1 { font-size: clamp(80px,13vw,210px); }
 .detail-overlay h1 em { color: var(--brass); }
-.detail-overlay > div { display: flex; gap: 30px; align-items: center; border-top: 1px solid rgba(255,255,255,.35); padding-top: 16px; font: 600 11px "DM Sans"; letter-spacing: .12em; text-transform: uppercase; }
+.detail-overlay > div { display: flex; gap: 30px; align-items: center; border-top: 1px solid rgba(255,255,255,.35); padding-top: 16px; font: 600 11px "Archivo"; letter-spacing: .12em; text-transform: uppercase; }
 .detail-overlay strong { margin-left: auto; font-size: 18px; color: var(--brass); }
 .detail-content { padding: 120px 6vw; display: grid; grid-template-columns: 1.35fr .65fr; gap: 9vw; background: var(--cream); color: var(--ink); }
-.detail-content h2, .history-section h2, .price-list h2 { font: 600 clamp(55px,7vw,110px)/.85 "Barlow Condensed"; text-transform: uppercase; letter-spacing: -.06em; }
+.detail-content h2, .history-section h2, .price-list h2 { font: 600 clamp(55px,7vw,110px)/.85 "Archivo"; text-transform: uppercase; letter-spacing: -.06em; }
 .detail-description { max-width: 700px; color: #5e5e57; line-height: 1.8; }
 .spec-grid { margin-top: 50px; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
 .spec-grid div { padding: 22px 0; border-bottom: 1px solid var(--line); }
@@ -406,7 +406,7 @@ footer { background: var(--ink); }
 .spec-grid span { margin-bottom: 8px; color: #777; font-size: 9px; text-transform: uppercase; letter-spacing: .15em; }
 .detail-action { padding: 35px; align-self: start; background: var(--brass); box-shadow: 16px 16px 0 var(--ink); }
 .detail-action .eyebrow { color: var(--ink); }
-.detail-action h3 { font: 600 44px/.9 "Barlow Condensed"; text-transform: uppercase; }
+.detail-action h3 { font: 600 44px/.9 "Archivo"; text-transform: uppercase; }
 .lead-form label { display: block; margin-bottom: 18px; font-size: 9px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 .lead-form input { width: 100%; padding: 12px 0; border: 0; border-bottom: 1px solid currentColor; background: transparent; }
 .detail-action .button { width: 100%; background: var(--ink); color: white; }
@@ -420,16 +420,16 @@ footer { background: var(--ink); }
 .page-content { padding:80px 6vw 120px; }
 .page-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
 .info-card { min-width:0; padding:30px; border:1px solid var(--line); background:var(--paper); }
-.info-card strong { display:block; min-height:2em; margin-bottom:25px; color:var(--brass); font:700 42px/1 "Barlow Condensed"; }
-.info-card h2 { font:600 35px "Barlow Condensed"; text-transform:uppercase; }
+.info-card strong { display:block; min-height:2em; margin-bottom:25px; color:var(--brass); font:700 42px/1 "Archivo"; }
+.info-card h2 { font:600 35px "Archivo"; text-transform:uppercase; }
 .info-card p { color:#666; font-size:13px; line-height:1.7; }
 .contact-page-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(320px,1fr); gap:8vw; }
 .full-car-grid { display:grid; }
 .catalog-toolbar { display:flex; align-items:end; justify-content:space-between; gap:25px; }
 .catalog-toolbar label { display:grid; gap:8px; color:#777; font-size:8px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; }
-.catalog-toolbar select { min-width:180px; padding:10px 28px 10px 10px; border:1px solid var(--line); background:transparent; color:var(--ink); font:600 9px "DM Sans"; text-transform:uppercase; }
+.catalog-toolbar select { min-width:180px; padding:10px 28px 10px 10px; border:1px solid var(--line); background:transparent; color:var(--ink); font:600 9px "Archivo"; text-transform:uppercase; }
 .catalog-summary { margin:42px 0 18px; display:flex; align-items:baseline; gap:12px; border-bottom:1px solid var(--line); padding-bottom:12px; }
-.catalog-summary strong { color:var(--brass); font:700 38px "Barlow Condensed"; }
+.catalog-summary strong { color:var(--brass); font:700 38px "Archivo"; }
 .catalog-summary span { color:#777; font-size:9px; letter-spacing:.12em; text-transform:uppercase; }
 #catalog-grid.full-car-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px 18px; align-items:start; }
 #catalog-grid .catalog-card,
@@ -454,7 +454,7 @@ footer { background: var(--ink); }
 #catalog-grid .catalog-card .car-image img { transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .4s,opacity .4s; }
 #catalog-grid .catalog-card .car-info { min-height:205px; padding:22px 22px 20px; border:0; }
 #catalog-grid .catalog-card .car-info h3 { min-height:2em; margin-bottom:20px; font-size:clamp(28px,2.25vw,42px); line-height:.92; }
-.catalog-lot { position:absolute; right:12px; top:14px; color:white; font:600 8px "DM Sans"; letter-spacing:.14em; text-shadow:0 1px 8px rgba(0,0,0,.7); }
+.catalog-lot { position:absolute; right:12px; top:14px; color:white; font:600 8px "Archivo"; letter-spacing:.14em; text-shadow:0 1px 8px rgba(0,0,0,.7); }
 .catalog-price { margin-top:18px; padding-top:16px; display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); }
 .catalog-price span { width:28px; height:28px; display:grid; place-items:center; color:white; background:var(--ink); font-size:11px; transition:transform .3s,background .3s; }
 .catalog-card:hover .catalog-price span { transform:rotate(45deg); background:var(--brass); }
@@ -469,17 +469,17 @@ footer { background: var(--ink); }
 .history-section h2 em { color: var(--brass); }
 #service-history { max-width: 900px; margin-left: auto; border-top: 1px solid #333; }
 #service-history article { padding: 25px 0; display: grid; grid-template-columns: 100px 1fr; border-bottom: 1px solid #333; }
-#service-history span { color: var(--brass); font: 700 28px "Barlow Condensed"; }
+#service-history span { color: var(--brass); font: 700 28px "Archivo"; }
 #service-history p { margin: 0; color: #aaa; }
 .service-page { min-height: 100vh; padding: 4vw 6vw 8vw; color: white; background: var(--ink); }
-.service-back { font: 600 10px "DM Sans"; letter-spacing: .12em; text-transform: uppercase; }
+.service-back { font: 600 10px "Archivo"; letter-spacing: .12em; text-transform: uppercase; }
 .service-page-hero { min-height: 72vh; padding-top: 12vh; display: flex; flex-direction: column; justify-content: center; }
 .service-page-hero h1 em { color: var(--brass); }
 .service-page-hero > p:last-child { max-width: 560px; color: #aaa; line-height: 1.8; }
 .price-list { margin-bottom: 60px; }
 .price-list h2 em { color: var(--brass); }
 .price-list article { padding: 25px 0; display: grid; grid-template-columns: 1fr auto; border-top: 1px solid #333; }
-.price-list article span { font: 600 28px "Barlow Condensed"; text-transform: uppercase; }
+.price-list article span { font: 600 28px "Archivo"; text-transform: uppercase; }
 .price-list article strong { color: var(--brass); }
 .price-list article p { grid-column: 1 / 3; margin: 8px 0 0; color: #888; font-size: 12px; }
 .buy-page { color: var(--ink); background: var(--brass); }
@@ -487,8 +487,8 @@ footer { background: var(--ink); }
 .buy-page .service-page-hero > p:last-child { color: #42150c; }
 .buy-options { display: grid; grid-template-columns: repeat(3,1fr); margin-bottom: 60px; border-top: 1px solid rgba(0,0,0,.3); border-bottom: 1px solid rgba(0,0,0,.3); }
 .buy-options article { padding: 35px 25px; border-right: 1px solid rgba(0,0,0,.3); }
-.buy-options strong { font: 700 90px "Barlow Condensed"; letter-spacing: -.06em; }
-.buy-options h2 { font: 600 28px "Barlow Condensed"; text-transform: uppercase; }
+.buy-options strong { font: 700 90px "Archivo"; letter-spacing: -.06em; }
+.buy-options h2 { font: 600 28px "Archivo"; text-transform: uppercase; }
 .error-page { min-height: 100vh; display: grid; place-items: center; color: white; background: var(--ink); }
 .error-page h1 em { color: var(--brass); }
 
