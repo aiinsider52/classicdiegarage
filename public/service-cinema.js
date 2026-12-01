@@ -30,7 +30,7 @@ if (serviceCinema) {
     if (videosLoaded) return;
     videosLoaded = true;
     videos.forEach((video) => {
-      video.src = video.dataset.src;
+      video.src = (window.matchMedia("(max-width: 900px)").matches && video.dataset.srcMobile) || video.dataset.src;
       video.load();
     });
   };

@@ -11,11 +11,11 @@ if (document.body.classList.contains("monolith-page")) {
       <span><strong>Die Garage</strong><small>Classic & Modern</small></span>
     </a>
     <nav aria-label="Hauptnavigation">
-      <a href="/leistungen.html">Leistungen</a>
-      <a href="/fahrzeuge.html">Fahrzeuge</a>
-      <a href="/ankauf.html">Auto verkaufen</a>
-      <a href="/ueber-uns.html">Über uns</a>
-      <a class="nav-cta" href="/termin.html">Termin buchen</a>
+      <a href="/leistungen">Leistungen</a>
+      <a href="/fahrzeuge">Fahrzeuge</a>
+      <a href="/ankauf">Auto verkaufen</a>
+      <a href="/ueber-uns">Über uns</a>
+      <a class="nav-cta" href="/termin">Termin buchen</a>
     </nav>`;
 }
 
@@ -65,10 +65,10 @@ if (stickyHeader) {
   });
 }
 
-if (location.hostname === "classiccardiegarage.ch" && !document.querySelector("script[data-domain='classiccardiegarage.ch']")) {
+if (/^(www\.)?classiccardiegarage\.autos$/.test(location.hostname) && !document.querySelector("script[data-domain='classiccardiegarage.autos']")) {
   const analytics = document.createElement("script");
   analytics.defer = true;
-  analytics.dataset.domain = "classiccardiegarage.ch";
+  analytics.dataset.domain = "classiccardiegarage.autos";
   analytics.src = "https://plausible.io/js/script.js";
   document.head.appendChild(analytics);
 }
@@ -81,7 +81,7 @@ if (!document.querySelector("script[data-company-schema]")) {
     "@context": "https://schema.org",
     "@type": ["AutoRepair", "AutoDealer"],
     name: "Classic Car die Garage GmbH",
-    url: "https://classiccardiegarage.ch",
+    url: "https://www.classiccardiegarage.autos",
     telephone: "+41712786060",
     address: {
       "@type": "PostalAddress",
@@ -118,10 +118,18 @@ footer.innerHTML = `
       <a href="https://maps.google.com/?q=St.+Gallerstrasse+29,+9325+Roggwil" target="_blank" rel="noopener">Route öffnen ↗</a>
     </div>
     <div><span class="footer-label">Besuchen</span><p>St. Gallerstrasse 29<br>9325 Roggwil<br>Schweiz</p><p>Termin nach Vereinbarung</p></div>
-    <div><span class="footer-label">Leistungen</span><a href="/leistungen.html">Alle Leistungen</a><a href="/termin.html">Termin buchen</a><a href="/services/reparatur.html">Reparatur & Diagnose</a><a href="/services/reifenwechsel.html">Reifen & Einlagerung</a><a href="/services/restaurierung.html">Restaurierung</a><a href="/fahrzeuge.html">Fahrzeuge kaufen</a></div>
-    <div><span class="footer-label">Marken</span><a href="/brands/porsche.html">Porsche</a><a href="/brands/mercedes.html">Mercedes-Benz</a><a href="/brands/bmw.html">BMW</a></div>
+    <div><span class="footer-label">Leistungen</span><a href="/leistungen">Alle Leistungen</a><a href="/termin">Termin buchen</a><a href="/services/reparatur">Reparatur & Diagnose</a><a href="/services/reifenwechsel">Reifen & Einlagerung</a><a href="/services/restaurierung">Restaurierung</a><a href="/fahrzeuge">Fahrzeuge kaufen</a></div>
+    <div><span class="footer-label">Marken</span><a href="/brands/porsche">Porsche</a><a href="/brands/mercedes">Mercedes-Benz</a><a href="/brands/bmw">BMW</a></div>
   </div>
   <div class="footer-bottom">
     <span>© 2026 Classic Car die Garage GmbH</span>
-    <div><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="https://classiccardiegarage.ch">classiccardiegarage.ch</a><a href="#top">Nach oben ↑</a></div>
+    <div><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="https://www.classiccardiegarage.autos">classiccardiegarage.autos</a><a href="#top">Nach oben ↑</a></div>
   </div>`;
+
+if (!document.querySelector("script[data-garage-concierge]") && !document.body.classList.contains("admin-page")) {
+  const concierge = document.createElement("script");
+  concierge.src = "/garage-concierge.js";
+  concierge.defer = true;
+  concierge.dataset.garageConcierge = "true";
+  document.body.appendChild(concierge);
+}

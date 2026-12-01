@@ -5,30 +5,43 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Occasionen & Fahrzeuge kaufen Roggwil | Classic Car die Garage GmbH</title>
   <meta name="description" content="Geprüfte Oldtimer, Sportwagen und Occasionen in Roggwil. Transparente Fahrzeugdaten, Ausstattung, Status und Preis.">
-  <link rel="canonical" href="https://classiccardiegarage.ch/fahrzeuge.html">
+  <link rel="canonical" href="https://www.classiccardiegarage.autos/fahrzeuge">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/light.css">
   <link rel="stylesheet" href="/monolith.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Classic Car die Garage GmbH">
+  <meta property="og:locale" content="de_CH">
+  <meta property="og:title" content="Occasionen & Fahrzeuge kaufen Roggwil | Classic Car die Garage GmbH">
+  <meta property="og:description" content="Geprüfte Oldtimer, Sportwagen und Occasionen in Roggwil. Transparente Fahrzeugdaten, Ausstattung, Status und Preis.">
+  <meta property="og:url" content="https://www.classiccardiegarage.autos/fahrzeuge">
+  <meta property="og:image" content="https://www.classiccardiegarage.autos/assets/og-default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="monolith-page monolith-catalog-page">
   <header class="page-header">
     <a class="logo" href="/"><span class="logo-mark">DG</span><span><strong>Die Garage</strong><small>Classic & Modern Cars</small></span></a>
-    <nav aria-label="Hauptnavigation"><a href="/leistungen.html">Leistungen</a><a href="/fahrzeuge.html">Fahrzeuge</a><a href="/ankauf.html">Auto verkaufen</a><a href="/ueber-uns.html">Über uns</a><a class="nav-cta" href="/termin.html">Termin buchen</a></nav>
+    <nav aria-label="Hauptnavigation"><a href="/leistungen">Leistungen</a><a href="/fahrzeuge">Fahrzeuge</a><a href="/ankauf">Auto verkaufen</a><a href="/ueber-uns">Über uns</a><a class="nav-cta" href="/termin">Termin buchen</a></nav>
   </header>
   <main>
     <section class="page-hero monolith-catalog-hero">
-      <div><p class="eyebrow dark">Unsere Fahrzeuge</p><h1>Ausgewählte<br>Fahrzeuge.<br><span>Echte Qualität.</span></h1><p>Oldtimer, Sportwagen und ehrliche Alltagsautos. Technisch geprüft, transparent beschrieben, klar verfügbar.</p></div>
-      <figure><img src="/assets/classic-car-die-garage-exterior.jpg" alt="Ausgewählte Fahrzeuge vor Classic Car die Garage in Roggwil"><figcaption>Classic & Modern · Roggwil</figcaption></figure>
+      <div><p class="eyebrow dark">Fahrzeugmarkt · Roggwil TG</p><h1>Autos mit<br><span>klarer Geschichte.</span></h1><p>Ausgewählte Klassiker, Sportwagen und Alltagsfahrzeuge. Persönlich besichtigen, nachvollziehbar prüfen, ohne Verkaufsdruck entscheiden.</p><a class="catalog-hero-link" href="#bestand">Bestand ansehen <span>↓</span></a></div>
+      <figure><img src="/assets/classic-car-die-garage-exterior.jpg" alt="Ausgewählte Fahrzeuge vor Classic Car die Garage in Roggwil"><figcaption><span>Vor Ort geprüft</span><strong>Classic & Modern · Roggwil</strong></figcaption></figure>
     </section>
-    <section class="page-content">
+    <section class="catalog-assurance" aria-label="Vorteile"><div><strong>01</strong><span>Persönliche Besichtigung</span></div><div><strong>02</strong><span>Transparente Fahrzeugdaten</span></div><div><strong>03</strong><span>Werkstatt direkt vor Ort</span></div></section>
+    <section class="page-content" id="bestand">
+      <div class="catalog-heading"><div><p class="eyebrow dark">Aktueller Bestand</p><h2>Welches Fahrzeug<br>passt zu Ihnen?</h2></div><p>Alle Angaben auf einen Blick. Bei Fragen sprechen Sie direkt mit unserem Team, nicht mit einem anonymen Callcenter.</p></div>
       <div class="catalog-toolbar">
-        <div class="filters"><button class="active" data-filter="all">Alle</button><button data-filter="oldtimer">Oldtimer</button><button data-filter="modern">Modern</button><button data-filter="daily">Alltag</button></div>
+        <label class="catalog-search"><span>Fahrzeug suchen</span><input id="catalog-search" type="search" placeholder="Marke, Modell oder Baujahr"></label>
+        <div class="filters" aria-label="Fahrzeugkategorie"><button class="active" data-filter="all">Alle</button><button data-filter="oldtimer">Oldtimer</button><button data-filter="modern">Modern</button><button data-filter="daily">Alltag</button></div>
         <label>Status<select id="status-filter"><option value="all">Alle Status</option><option value="available">Verfügbar</option><option value="reserved">Reserviert</option><option value="sold">Verkauft</option></select></label>
+        <label>Sortierung<select id="sort-filter"><option value="featured">Empfohlen</option><option value="newest">Baujahr: neu zuerst</option><option value="oldest">Baujahr: alt zuerst</option><option value="price-low">Preis: tief zuerst</option><option value="price-high">Preis: hoch zuerst</option></select></label>
       </div>
-      <div class="catalog-summary"><strong id="catalog-count">0</strong><span>Fahrzeuge im Bestand</span></div>
+      <div class="catalog-summary"><div><strong id="catalog-count">0</strong><span id="catalog-count-label">Fahrzeuge gefunden</span></div><button id="catalog-reset" type="button">Filter zurücksetzen</button></div>
       <div class="full-car-grid" id="catalog-grid"></div>
     </section>
-    <section class="catalog-sell-cta"><div><p class="eyebrow">Fahrzeug verkaufen</p><h2>Sie möchten Ihr Fahrzeug verkaufen?</h2><p>Fair bewerten lassen. Schnell, transparent und ohne Verkaufsdruck.</p></div><a class="monolith-button" href="/ankauf.html">Fahrzeug anbieten <span>↗</span></a></section>
+    <section class="catalog-contact-strip"><div><p class="eyebrow dark">Nicht gefunden?</p><h2>Wir suchen mit.</h2><p>Nennen Sie uns Marke, Modell und Budget. Wir melden uns persönlich.</p></div><div><a href="tel:+41712786060">+41 71 278 60 60</a><a class="monolith-button" href="/kontakt">Suchauftrag senden <span>↗</span></a></div></section>
+    <section class="catalog-sell-cta"><div><p class="eyebrow">Fahrzeug verkaufen</p><h2>Ihr Auto.<br>Unser nächster Ankauf.</h2><p>Modern, klassisch, fahrbereit oder defekt. Wir bewerten fair, kaufen direkt oder unterstützen beim Verkauf.</p></div><a class="monolith-button" href="/ankauf">Fahrzeug anbieten <span>↗</span></a></section>
   </main>
   <footer class="site-footer"></footer>
   <script src="/catalog.js"></script>

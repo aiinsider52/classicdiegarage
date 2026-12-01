@@ -2,6 +2,9 @@ const grid = document.querySelector("#catalog-grid");
 const count = document.querySelector("#catalog-count");
 const categoryButtons = document.querySelectorAll("[data-filter]");
 const statusFilter = document.querySelector("#status-filter");
+const sortFilter = document.querySelector("#sort-filter");
+const searchInput = document.querySelector("#catalog-search");
+const resetButton = document.querySelector("#catalog-reset");
 let cars = [];
 let category = "all";
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
@@ -11,21 +14,44 @@ const card = (car, index) => `
     <div class="car-image">
       <img src="${escapeHtml(car.image)}" onerror="this.src='/assets/workshop.jpg'" alt="${escapeHtml(`${car.year} ${car.brand} ${car.model}`)}" loading="lazy">
       <span class="catalog-status">${escapeHtml(car.status)}</span>
+      ${car.verified ? '<span class="catalog-verified">DG geprüft</span>' : ""}
       <small class="catalog-lot">DG — ${String(index + 1).padStart(2, "0")}</small>
     </div>
     <div class="car-info">
       <p>${escapeHtml(car.year)} · ${escapeHtml(car.mileage)} · ${escapeHtml(car.power)}</p>
       <h3>${escapeHtml(car.brand)} ${escapeHtml(car.model)}</h3>
-      <div class="catalog-meta"><span>${escapeHtml(car.transmission)}</span><span>${escapeHtml(car.fuel)}</span></div>
-      <div class="catalog-price"><strong>${escapeHtml(car.price)}</strong><span aria-hidden="true">↗</span></div>
+      <div class="catalog-meta"><span>${escapeHtml(car.transmission || "Getriebe auf Anfrage")}</span><span>${escapeHtml(car.fuel || "Antrieb auf Anfrage")}</span></div>
+      <div class="catalog-price"><strong>${escapeHtml(car.price)}</strong><span>Details ansehen ↗</span></div>
     </div>
   </a>`;
 
 const render = () => {
   const status = statusFilter.value;
-  const visible = cars.filter((car) => (category === "all" || car.category === category) && (status === "all" || car.statusKey === status));
-  grid.innerHTML = visible.map(card).join("");
+  const query = searchInput.value.trim().toLowerCase();
+  const visible = cars.filter((car) => {
+    const haystack = `${car.brand} ${car.model} ${car.year} ${car.mileage} ${car.fuel}`.toLowerCase();
+    return (category === "all" || car.category === category) && (status === "all" || car.statusKey === status) && (!query || haystack.includes(query));
+  }).sort((left, right) => {
+    if (sortFilter.value === "newest") return Number(right.year) - Number(left.year);
+    if (sortFilter.value === "oldest") return Number(left.year) - Number(right.year);
+    if (sortFilter.value === "price-low") return (left.priceValue ?? Number.MAX_SAFE_INTEGER) - (right.priceValue ?? Number.MAX_SAFE_INTEGER);
+    if (sortFilter.value === "price-high") return (right.priceValue ?? -1) - (left.priceValue ?? -1);
+    return 0;
+  });
+  grid.innerHTML = visible.length ? visible.map(card).join("") : !cars.length ? '<div class="catalog-empty"><span>Bestand</span><h3>Neue Fahrzeuge in Vorbereitung.</h3><p>Jedes Fahrzeug wird vor der Veröffentlichung geprüft und dokumentiert. Suchen Sie ein bestimmtes Modell? Wir finden es für Sie.</p><a href="/kontakt">Suchauftrag senden</a> <a href="tel:+41712786060">071 278 60 60</a></div>' : '<div class="catalog-empty"><span>0 Fahrzeuge</span><h3>Keine passenden Fahrzeuge.</h3><p>Filter ändern oder Suchauftrag senden. Wir helfen persönlich weiter.</p><button type="button" id="empty-reset">Alle Fahrzeuge zeigen</button></div>';
+  document.querySelector("#empty-reset")?.addEventListener("click", resetFilters);
   count.textContent = visible.length;
+  document.querySelector("#catalog-count-label").textContent = visible.length === 1 ? "Fahrzeug gefunden" : "Fahrzeuge gefunden";
+  resetButton.hidden = category === "all" && status === "all" && !query && sortFilter.value === "featured";
+};
+
+const resetFilters = () => {
+  category = "all";
+  statusFilter.value = "all";
+  sortFilter.value = "featured";
+  searchInput.value = "";
+  categoryButtons.forEach((item) => item.classList.toggle("active", item.dataset.filter === "all"));
+  render();
 };
 
 categoryButtons.forEach((button) => button.addEventListener("click", () => {
@@ -35,6 +61,9 @@ categoryButtons.forEach((button) => button.addEventListener("click", () => {
   render();
 }));
 statusFilter.addEventListener("change", render);
+sortFilter.addEventListener("change", render);
+searchInput.addEventListener("input", render);
+resetButton.addEventListener("click", resetFilters);
 fetch("/api/cars").then((response) => {
   if (!response.ok) throw new Error("Katalog nicht verfügbar");
   return response.json();

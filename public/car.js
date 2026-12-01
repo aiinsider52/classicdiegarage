@@ -26,5 +26,5 @@ fetch(`/api/cars/${slug}`).then((response) => response.json()).then((car) => {
     action.querySelector("form").remove();
   }
 }).catch(() => {
-  document.querySelector("#car-detail").innerHTML = '<section class="page-content"><h1>Fahrzeug nicht verfügbar.</h1><a class="button button-dark" href="/fahrzeuge.html">Zum Katalog</a></section>';
+  document.querySelector("#car-detail").innerHTML = '<section class="page-content"><h1>Fahrzeug nicht verfügbar.</h1><a class="button button-dark" href="/fahrzeuge">Zum Katalog</a></section>';
 });

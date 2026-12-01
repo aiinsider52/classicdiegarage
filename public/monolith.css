@@ -323,6 +323,70 @@
   .monolith-page .service-process-grid article { opacity: 1; transform: none; transition: none; }
 }
 
+/* Marketplace clarity pass */
+.monolith-catalog-page .monolith-catalog-hero { min-height: 560px; }
+.monolith-catalog-page .monolith-catalog-hero > div { padding-block: clamp(58px,7vw,100px); }
+.monolith-catalog-page .monolith-catalog-hero > div > p:not(.eyebrow) { max-width: 570px; margin: 0; color: var(--mono-muted); font-size: 15px; line-height: 1.75; }
+.monolith-catalog-page .catalog-hero-link { width: min(260px,100%); margin-top: 32px; padding: 15px 0; display: flex; justify-content: space-between; color: var(--mono-ink); border-bottom: 1px solid var(--mono-ink); font: 700 11px "Inter",sans-serif; text-decoration: none; }
+.monolith-catalog-page .catalog-hero-link span { color: var(--mono-blue); }
+.monolith-catalog-page .monolith-catalog-hero figure { min-height: 560px; }
+.monolith-catalog-page .monolith-catalog-hero figure img { width: 100%; height: 100%; position: absolute; object-fit: cover; }
+.monolith-catalog-page .monolith-catalog-hero figcaption { display: grid; gap: 5px; text-align: right; }
+.monolith-catalog-page .monolith-catalog-hero figcaption span { color: #9fbef4; font-size: 8px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.monolith-catalog-page .monolith-catalog-hero figcaption strong { font-size: 11px; }
+.catalog-assurance { display: grid; grid-template-columns: repeat(3,1fr); color: #fff; background: var(--mono-ink); border-top: 4px solid var(--mono-blue); }
+.catalog-assurance>div { min-height: 82px; padding: 0 clamp(22px,4vw,58px); display: flex; align-items: center; gap: 18px; border-right: 1px solid #2e3744; }
+.catalog-assurance>div:last-child { border: 0; }
+.catalog-assurance strong { color: #6ea4ff; font: 700 9px "Inter",sans-serif; }
+.catalog-assurance span { font: 650 11px "Inter",sans-serif; }
+.monolith-catalog-page .page-content { scroll-margin-top: 78px; }
+.catalog-heading { margin-bottom: 35px; display: grid; grid-template-columns: minmax(0,1.2fr) minmax(300px,.8fr); align-items: end; gap: 60px; }
+.catalog-heading h2 { max-width: 850px; margin: 12px 0 0; color: var(--mono-ink); font: 790 clamp(44px,5.8vw,84px)/.91 "Inter",sans-serif; letter-spacing: -.07em; }
+.catalog-heading>p { max-width: 520px; margin: 0; color: var(--mono-muted); font: 400 14px/1.75 "Inter",sans-serif; }
+.monolith-page .catalog-toolbar { display: grid; grid-template-columns: minmax(230px,1fr) auto auto auto; gap: 10px; border-radius: 0; box-shadow: none; }
+.monolith-page .catalog-toolbar .catalog-search { display: grid; grid-template-columns: 1fr; }
+.monolith-page .catalog-search input { min-height: 40px; padding: 0 13px; color: var(--mono-ink); border: 1px solid var(--mono-line); background: #fff; font: 600 11px "Inter",sans-serif; outline: 0; }
+.monolith-page .catalog-search input:focus { border-color: var(--mono-blue); box-shadow: 0 0 0 3px rgba(34,94,220,.08); }
+.monolith-page .catalog-toolbar .filters { align-self: end; }
+.monolith-page .catalog-toolbar label { grid-template-columns: 1fr; gap: 7px; }
+.monolith-page .catalog-toolbar select { min-width: 150px; border-radius: 0; }
+.monolith-page .catalog-toolbar label:last-child select { min-width: 190px; }
+.monolith-page .catalog-summary { margin-top: 38px; justify-content: space-between; align-items: center; }
+.monolith-page .catalog-summary>div { display: flex; align-items: baseline; gap: 12px; }
+.monolith-page #catalog-reset { padding: 8px 0; color: var(--mono-blue); border: 0; border-bottom: 1px solid currentColor; background: transparent; font: 700 9px "Inter",sans-serif; text-transform: uppercase; }
+.monolith-page #catalog-grid.full-car-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.monolith-page #catalog-grid .catalog-card { border-radius: 0; transition: transform .35s ease,box-shadow .35s ease,border-color .35s ease; }
+.monolith-page #catalog-grid .catalog-card:hover { border-color: #aab8ca; transform: translateY(-4px); }
+.monolith-page #catalog-grid .catalog-card .car-image { aspect-ratio: 16/10; overflow: hidden; }
+.monolith-page #catalog-grid .catalog-card:hover .car-image img { transform: scale(1.025); }
+.monolith-page .catalog-status { left: 12px; top: 12px; padding: 7px 9px; border-radius: 0; font: 700 8px "Inter",sans-serif; }
+.monolith-page .catalog-lot { right: 12px; top: 16px; }
+.catalog-verified { position: absolute; left: 12px; bottom: 12px; padding: 6px 8px; color: #fff; background: rgba(15,21,29,.88); font: 700 7px "Inter",sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.monolith-page #catalog-grid .catalog-card .car-info { min-height: 205px; }
+.monolith-page #catalog-grid .catalog-card .car-info h3 { min-height: 2em; }
+.monolith-page .catalog-meta span { padding: 5px 7px; background: #f0f3f7; }
+.monolith-page .catalog-price strong { color: var(--mono-ink); font: 750 13px "Inter",sans-serif; }
+.monolith-page .catalog-price span { width: auto; height: auto; display: block; color: var(--mono-blue); background: transparent; border-radius: 0; font: 700 8px "Inter",sans-serif; text-transform: uppercase; transition: transform .25s; }
+.monolith-page .catalog-card:hover .catalog-price span { color: var(--mono-blue); background: transparent; transform: translateX(3px); }
+.catalog-empty { padding: 80px 30px; grid-column: 1/-1; text-align: center; border: 1px solid var(--mono-line); background: #fff; }
+.catalog-empty span { color: var(--mono-blue); font: 700 9px "Inter",sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.catalog-empty h3 { margin: 12px 0 10px; color: var(--mono-ink); font: 780 clamp(30px,4vw,52px)/1 "Inter",sans-serif; letter-spacing: -.05em; }
+.catalog-empty p { color: var(--mono-muted); font-size: 13px; }
+.catalog-empty button { margin-top: 18px; padding: 12px 15px; color: #fff; border: 0; background: var(--mono-blue); font: 700 9px "Inter",sans-serif; text-transform: uppercase; }
+.catalog-empty a { display: inline-block; margin: 18px 4px 0; padding: 12px 15px; color: #fff; background: var(--mono-blue); font: 700 9px "Inter",sans-serif; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
+.catalog-empty a + a { color: var(--mono-ink); background: transparent; border: 1px solid var(--mono-line); }
+.catalog-contact-strip { margin: 0 clamp(22px,5vw,88px); padding: clamp(35px,4vw,58px); display: flex; align-items: end; justify-content: space-between; gap: 50px; border: 1px solid var(--mono-line); background: #fff; }
+.catalog-contact-strip h2 { margin: 8px 0; color: var(--mono-ink); font: 790 clamp(38px,4vw,62px)/.95 "Inter",sans-serif; letter-spacing: -.06em; }
+.catalog-contact-strip p:not(.eyebrow) { margin: 0; color: var(--mono-muted); font-size: 13px; }
+.catalog-contact-strip>div:last-child { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+.catalog-contact-strip>div:last-child>a:first-child { color: var(--mono-ink); font: 760 clamp(22px,2.5vw,36px) "Inter",sans-serif; text-decoration: none; letter-spacing: -.04em; }
+.catalog-contact-strip .monolith-button { color: #fff; background: var(--mono-blue); }
+.monolith-catalog-page .catalog-sell-cta { border-radius: 0; background: linear-gradient(120deg,#0f151d,#172436); }
+.monolith-catalog-page .catalog-sell-cta .monolith-button { background: var(--mono-blue); }
+@media(max-width:1100px){.monolith-page .catalog-toolbar{grid-template-columns:1fr 1fr}.monolith-page .catalog-toolbar .filters{order:3;grid-column:1/-1}.monolith-page #catalog-grid.full-car-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-heading{grid-template-columns:1fr;gap:20px}}
+@media(max-width:900px){.monolith-page .menu-toggle{display:block;min-width:76px;min-height:40px;color:var(--mono-ink);background:#fff;border:1px solid var(--mono-line);border-radius:6px;font:700 10px "Inter",sans-serif}}
+@media(max-width:760px){.catalog-assurance{grid-template-columns:1fr}.catalog-assurance>div{min-height:58px;border-right:0;border-bottom:1px solid #2e3744}.catalog-heading h2{font-size:clamp(40px,13vw,58px)}.monolith-page .catalog-toolbar{grid-template-columns:1fr}.monolith-page .catalog-toolbar .filters{order:0;grid-column:auto;display:grid;grid-template-columns:repeat(4,1fr)}.monolith-page .catalog-toolbar .filters button{padding-inline:5px}.monolith-page .catalog-toolbar select{width:100%}.monolith-page #catalog-grid.full-car-grid{grid-template-columns:1fr}.catalog-contact-strip{margin:22px;padding:32px 24px;display:grid}.catalog-contact-strip>div:last-child{align-items:flex-start}.monolith-catalog-page .monolith-catalog-hero,.monolith-catalog-page .monolith-catalog-hero figure{min-height:340px}}
+
 /* Global Digital Monolith system */
 .monolith-page { min-height: 100%; color: var(--mono-ink); background: #fff; }
 .monolith-page .topline,
@@ -592,4 +656,119 @@
   .monolith-page .detail-gallery img,
   .monolith-page .detail-gallery img:first-child { min-height: 320px; grid-row: auto; }
   .monolith-page .legal-hero { color: var(--mono-ink); }
+}
+
+/* Garage Concierge */
+.garage-concierge {
+  --chat-blue: #064ee8;
+  --chat-ink: #090b0f;
+  --chat-line: #dce1e8;
+  --chat-muted: #606977;
+  position: fixed;
+  z-index: 190;
+  right: clamp(16px, 2.2vw, 34px);
+  bottom: clamp(16px, 2.2vw, 34px);
+  color: var(--chat-ink);
+  font-family: "Inter", Arial, sans-serif;
+}
+.garage-chat-launcher {
+  min-width: 250px;
+  min-height: 62px;
+  padding: 8px 12px 8px 8px;
+  display: grid;
+  grid-template-columns: 46px 1fr 25px;
+  gap: 11px;
+  align-items: center;
+  color: white;
+  background: var(--chat-ink);
+  border: 1px solid #29303a;
+  border-radius: 8px;
+  box-shadow: 0 18px 48px rgba(8, 17, 32, .24);
+  text-align: left;
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.garage-chat-launcher:hover { transform: translateY(-3px); box-shadow: 0 24px 58px rgba(8, 17, 32, .3); }
+.garage-chat-launcher-mark { width: 46px; height: 46px; display: grid; place-items: center; color: white; background: var(--chat-blue); border-radius: 5px; font-size: 14px; font-weight: 800; letter-spacing: -.12em; }
+.garage-chat-launcher strong,
+.garage-chat-launcher small { display: block; }
+.garage-chat-launcher strong { font-size: 11px; letter-spacing: -.01em; }
+.garage-chat-launcher small { margin-top: 6px; color: #aeb8c6; font-size: 8px; font-weight: 600; }
+.garage-chat-launcher small i,
+.garage-chat-status i { width: 6px; height: 6px; display: inline-block; margin-right: 5px; border-radius: 50%; background: #35c878; box-shadow: 0 0 0 4px rgba(53,200,120,.12); }
+.garage-chat-launcher > b { color: #7da5ff; font-size: 15px; font-weight: 500; }
+.garage-concierge.is-open .garage-chat-launcher { pointer-events: none; opacity: 0; transform: translateY(12px); }
+.garage-chat-panel {
+  width: min(410px, calc(100vw - 32px));
+  height: min(650px, calc(100svh - 32px));
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  background: #fff;
+  border: 1px solid var(--chat-line);
+  border-radius: 10px;
+  box-shadow: 0 30px 90px rgba(8, 17, 32, .28);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(18px) scale(.98);
+  transform-origin: right bottom;
+  transition: opacity .25s ease, transform .25s cubic-bezier(.2,.75,.2,1);
+}
+.garage-concierge.is-open .garage-chat-panel { opacity: 1; transform: none; }
+.garage-chat-panel[hidden] { display: none; }
+.garage-chat-head { min-height: 78px; padding: 17px 18px 15px 20px; display: flex; align-items: center; justify-content: space-between; color: white; background: var(--chat-ink); }
+.garage-chat-head div { display: grid; gap: 5px; }
+.garage-chat-head span { color: #7da5ff; font-size: 8px; font-weight: 700; letter-spacing: .15em; }
+.garage-chat-head strong { font-size: 16px; letter-spacing: -.025em; }
+.garage-chat-head button { width: 34px; height: 34px; padding: 0; color: white; background: transparent; border: 1px solid #3a424e; border-radius: 50%; font-size: 22px; font-weight: 300; cursor: pointer; }
+.garage-chat-status { min-height: 38px; padding: 0 20px; display: flex; align-items: center; color: var(--chat-muted); background: #f6f8fb; border-bottom: 1px solid var(--chat-line); font-size: 8px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.garage-chat-status b { margin-left: auto; color: var(--chat-blue); font-weight: 700; }
+.garage-chat-log { padding: 22px 20px 12px; display: flex; flex-direction: column; gap: 13px; overflow-y: auto; overscroll-behavior: contain; }
+.garage-chat-message { max-width: 86%; align-self: flex-start; }
+.garage-chat-message.is-own { align-self: flex-end; }
+.garage-chat-message > span { display: block; margin: 0 0 5px 2px; color: var(--chat-blue); font-size: 7px; font-weight: 800; letter-spacing: .1em; }
+.garage-chat-message p { margin: 0; padding: 11px 13px; color: #252b34; background: #f1f4f8; border-radius: 3px 9px 9px 9px; font-size: 12px; line-height: 1.5; }
+.garage-chat-message.is-own p { color: white; background: var(--chat-blue); border-radius: 9px 3px 9px 9px; }
+.garage-chat-controls { padding: 10px 20px 17px; background: white; }
+.garage-chat-options { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.garage-chat-options button,
+.garage-chat-options a { min-height: 48px; padding: 10px 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--chat-ink); background: white; border: 1px solid var(--chat-line); border-radius: 6px; font: 700 9px/1.25 "Inter", Arial, sans-serif; text-align: left; cursor: pointer; transition: border-color .2s, color .2s, background .2s; }
+.garage-chat-options button:hover,
+.garage-chat-options a:hover { color: white; background: var(--chat-blue); border-color: var(--chat-blue); }
+.garage-chat-options span { color: var(--chat-blue); }
+.garage-chat-options :hover span { color: white; }
+.garage-chat-form { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.garage-chat-form > span { grid-column: 1 / -1; color: var(--chat-blue); font-size: 8px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.garage-chat-form label { display: grid; gap: 5px; color: var(--chat-muted); font-size: 8px; font-weight: 700; }
+.garage-chat-form label:has(textarea),
+.garage-chat-turnstile,
+.garage-chat-form > button,
+.garage-chat-form output { grid-column: 1 / -1; }
+.garage-chat-form input,
+.garage-chat-form textarea { width: 100%; padding: 10px 11px; color: var(--chat-ink); background: #f7f9fc; border: 1px solid var(--chat-line); border-radius: 5px; outline: 0; font: 500 11px "Inter", Arial, sans-serif; resize: none; }
+.garage-chat-form :is(input,textarea):focus { border-color: var(--chat-blue); box-shadow: 0 0 0 3px rgba(6,78,232,.1); }
+.garage-chat-form > button { min-height: 43px; padding: 0 13px; display: flex; align-items: center; justify-content: space-between; color: white; background: var(--chat-blue); border: 0; border-radius: 5px; font-size: 9px; font-weight: 750; cursor: pointer; }
+.garage-chat-form > button:disabled { opacity: .6; cursor: wait; }
+.garage-chat-form output { min-height: 0; color: #b72b1a; font-size: 9px; line-height: 1.4; }
+.garage-chat-turnstile:empty { display: none; }
+.garage-chat-foot { min-height: 36px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; color: #89919c; background: #f6f8fb; border-top: 1px solid var(--chat-line); font-size: 7px; font-weight: 650; }
+.garage-chat-foot a { color: var(--chat-blue); }
+
+@media (max-width: 600px) {
+  .garage-concierge { right: 12px; bottom: 12px; }
+  .garage-chat-launcher { min-width: 0; width: 58px; height: 58px; min-height: 58px; padding: 6px; display: block; border-radius: 9px; }
+  .garage-chat-launcher-mark { width: 44px; height: 44px; }
+  .garage-chat-launcher > span:nth-child(2),
+  .garage-chat-launcher > b { display: none; }
+  .garage-chat-panel { width: calc(100vw - 24px); height: min(680px, calc(100svh - 24px)); }
+  .garage-chat-options { grid-template-columns: 1fr; }
+  .garage-chat-form { grid-template-columns: 1fr; }
+  .garage-chat-form label { grid-column: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garage-chat-launcher,
+  .garage-chat-panel { transition: none; }
 }

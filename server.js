@@ -12,6 +12,8 @@ const { getCars, saveCars, saveVehicleImage, hasBlob } = require("./storage");
 const app = express();
 const root = __dirname;
 const publicDir = path.join(root, "public");
+const baseUrl = String(process.env.PUBLIC_URL || "https://www.classiccardiegarage.autos").replace(/\/$/, "");
+const absoluteUrl = (value) => (/^https?:\/\//.test(value) ? value : `${baseUrl}${value.startsWith("/") ? "" : "/"}${value}`);
 const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
 // Vercel/Lambda package dir is read-only; only /tmp is writable.
 const writableRoot = isServerless ? path.join(os.tmpdir(), "die-garage") : root;
@@ -105,29 +107,31 @@ const normalizeCar = (input, existing = {}) => {
     updatedAt: new Date().toISOString()
   };
 };
+// Only documented, verified vehicles are shown publicly (no unverified listings with prices).
+const isPublic = (car) => car.published !== false && car.verified === true;
 const publicCar = ({ vinPrivate, ...car }) => ({ ...car, vin: maskVin(vinPrivate || car.vin) });
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
 const escapeXml = (value) => escapeHtml(value);
 
-app.get("/api/cars", asyncRoute(async (_, res) => res.json((await getCars()).filter((car) => car.published !== false).map(publicCar))));
+app.get("/api/cars", asyncRoute(async (_, res) => res.json((await getCars()).filter(isPublic).map(publicCar))));
 app.get("/api/cars/:slug", asyncRoute(async (req, res) => {
   const cars = await getCars();
   const car = cars.find((item) => item.slug === req.params.slug);
-  if (!car || car.published === false) return res.status(404).json({ error: "Fahrzeug nicht gefunden" });
+  if (!car || !isPublic(car)) return res.status(404).json({ error: "Fahrzeug nicht gefunden" });
   res.json(publicCar(car));
 }));
 
 app.get("/fahrzeuge/:slug", asyncRoute(async (req, res) => {
   const cars = await getCars();
   const car = cars.find((item) => item.slug === req.params.slug);
-  if (!car || car.published === false) return res.status(404).sendFile(path.join(publicDir, "404.html"));
+  if (!car || !isPublic(car)) return res.status(404).sendFile(path.join(publicDir, "404.html"));
   const visibleCar = publicCar(car);
   const vehicleSchema = {
     "@context": "https://schema.org",
     "@type": "Vehicle",
     name: `${car.year} ${car.brand} ${car.model}`,
     description: car.description,
-    image: car.gallery.map((item) => `https://classiccardiegarage.ch${item}`),
+    image: car.gallery.map(absoluteUrl),
     ...(visibleCar.vin.includes("*") ? {} : { vehicleIdentificationNumber: visibleCar.vin }),
     mileageFromOdometer: { "@type": "QuantitativeValue", value: Number(car.mileage.replace(/\D/g, "")), unitCode: "KMT" },
     fuelType: car.fuel,
@@ -145,6 +149,7 @@ app.get("/fahrzeuge/:slug", asyncRoute(async (req, res) => {
     .replaceAll("{{TITLE}}", escapeHtml(`${car.brand} ${car.model} kaufen | Classic Car die Garage GmbH`))
     .replaceAll("{{DESCRIPTION}}", escapeHtml(car.description))
     .replaceAll("{{SLUG}}", encodeURIComponent(car.slug))
+    .replaceAll("{{OG_IMAGE}}", escapeHtml(absoluteUrl(car.image || "/assets/og-default.jpg")))
     .replaceAll("{{VEHICLE_SCHEMA}}", JSON.stringify(vehicleSchema).replace(/</g, "\\u003c"));
   res.type("html").send(template);
 }));
@@ -259,9 +264,8 @@ app.post("/api/leads", leadLimit, upload.array("photos", 6), asyncRoute(async (r
 }));
 
 app.get("/sitemap.xml", asyncRoute(async (_, res) => {
-  const baseUrl = String(process.env.PUBLIC_URL || "https://classiccardiegarage.ch").replace(/\/$/, "");
-  const staticPaths = ["/", "/fahrzeuge.html", "/werkstatt.html", "/ankauf.html", "/ueber-uns.html", "/kontakt.html", "/termin.html", "/leistungen.html", "/services/reparatur.html", "/services/mechanik-wartung.html", "/services/restaurierung.html", "/services/pflege-lagerung.html", "/services/reifenwechsel.html", "/services/reifenhotel.html", "/services/detailing.html", "/services/saison-mfk-check.html", "/services/ankauf.html", "/services/autoreparatur-roggwil.html", "/services/autoankauf-roggwil.html", "/services/oldtimer-service-roggwil.html", "/brands/porsche.html", "/brands/mercedes.html", "/brands/bmw.html", "/impressum.html", "/datenschutz.html"];
-  const cars = (await getCars()).filter((car) => car.published !== false);
+  const staticPaths = ["/", "/fahrzeuge", "/werkstatt", "/ankauf", "/ueber-uns", "/kontakt", "/termin", "/leistungen", "/services/reparatur", "/services/mechanik-wartung", "/services/restaurierung", "/services/pflege-lagerung", "/services/reifenwechsel", "/services/reifenhotel", "/services/detailing", "/services/saison-mfk-check", "/services/ankauf", "/services/autoreparatur-roggwil", "/services/autoankauf-roggwil", "/services/oldtimer-service-roggwil", "/brands/porsche", "/brands/mercedes", "/brands/bmw", "/impressum", "/datenschutz"];
+  const cars = (await getCars()).filter(isPublic);
   const urls = [...staticPaths.map((url) => ({ url })), ...cars.map((car) => ({ url: `/fahrzeuge/${car.slug}`, lastmod: car.updatedAt }))];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((entry) => `  <url><loc>${escapeXml(`${baseUrl}${entry.url}`)}</loc>${entry.lastmod ? `<lastmod>${escapeXml(entry.lastmod.slice(0, 10))}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
   res.type("application/xml").set("Cache-Control", "public, max-age=0, s-maxage=300").send(xml);

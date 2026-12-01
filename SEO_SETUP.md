@@ -14,8 +14,8 @@
 
 1. Google Business Profile für **Classic Car die Garage GmbH** beanspruchen oder bestätigen.
 2. Website, Telefon und Adresse exakt wie im Impressum eintragen.
-3. Google Search Console Property `classiccardiegarage.ch` per DNS verifizieren.
-4. `https://classiccardiegarage.ch/sitemap.xml` in Search Console einreichen.
+3. Google Search Console Property `classiccardiegarage.autos` per DNS verifizieren.
+4. `https://www.classiccardiegarage.autos/sitemap.xml` in Search Console einreichen.
 5. Vertretungsberechtigte Person, Handelsregistereintrag und UID im Impressum ergänzen.
 6. Echte VIN, Fahrzeugdaten, Preise und Fotos vor Veröffentlichung gegen Unterlagen prüfen.
 7. Vercel Blob verbinden und `BLOB_READ_WRITE_TOKEN` setzen.
@@ -29,6 +29,6 @@
 - Weitere Kategorien: Autohändler, Oldtimerhandel
 - Adresse: St. Gallerstrasse 29, 9325 Roggwil, Schweiz
 - Telefon: +41 71 278 60 60
-- Website: https://classiccardiegarage.ch
+- Website: https://www.classiccardiegarage.autos
 
 Keine Öffnungszeiten veröffentlichen, solange nur „Termin nach Vereinbarung“ bestätigt ist.

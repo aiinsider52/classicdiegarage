@@ -16,14 +16,14 @@
 - [ ] `BLOB_READ_WRITE_TOKEN`
 - [ ] SMTP oder Telegram oder `CRM_WEBHOOK_URL`
 - [ ] Optional `TURNSTILE_SITE_KEY` und `TURNSTILE_SECRET_KEY`
-- [ ] `PUBLIC_URL=https://classiccardiegarage.ch`
+- [ ] `PUBLIC_URL=https://www.classiccardiegarage.autos`
 
 ## Externe Konten
 
 - [ ] Google Business Profile bestätigen
 - [ ] Search Console Domain-Property per DNS bestätigen
-- [ ] `https://classiccardiegarage.ch/sitemap.xml` einreichen
-- [ ] Plausible Property `classiccardiegarage.ch` anlegen
+- [ ] `https://www.classiccardiegarage.autos/sitemap.xml` einreichen
+- [ ] Plausible Property `classiccardiegarage.autos` anlegen
 
 ## Launch QA
 
