@@ -6,7 +6,7 @@ document.querySelectorAll(".lead-form").forEach((form) => {
   form.appendChild(started);
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const button = form.querySelector("button");
+    const button = form.querySelector('button[type="submit"]') || form.querySelector("button");
     const status = form.querySelector(".form-success");
     const defaultButtonText = button.textContent;
     button.disabled = true;

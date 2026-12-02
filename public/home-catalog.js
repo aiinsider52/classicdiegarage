@@ -3,12 +3,12 @@
   if (!grid) return;
   const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
   let cars = [];
-  const emptyState = '<div class="catalog-empty"><span>Bestand</span><h3>Neue Fahrzeuge in Vorbereitung.</h3><p>Jedes Fahrzeug wird vor der Veröffentlichung geprüft und dokumentiert. Suchen Sie ein bestimmtes Modell? Wir finden es für Sie.</p><a href="/kontakt">Suchauftrag senden</a> <a href="tel:+41712786060">071 278 60 60</a></div>';
+  const emptyState = '<p class="inv-empty"><strong>Neue Fahrzeuge in Vorbereitung.</strong> Jedes Fahrzeug wird vor der Veröffentlichung geprüft und dokumentiert. Bis dahin suchen wir gern gezielt für Sie.</p>';
   const render = (category = "all") => {
     const visible = cars.filter((car) => category === "all" || car.category === category).slice(0, 4);
     if (!visible.length) {
       grid.innerHTML = cars.length
-        ? '<div class="catalog-empty"><span>Keine Treffer</span><h3>Aktuell nichts in dieser Kategorie.</h3><p>Wir suchen gezielt für Sie. Senden Sie uns Ihren Suchauftrag.</p><a href="/kontakt">Suchauftrag senden</a></div>'
+        ? '<p class="inv-empty"><strong>Aktuell nichts in dieser Kategorie.</strong> Senden Sie uns unten Ihren Suchauftrag.</p>'
         : emptyState;
       return;
     }
@@ -19,10 +19,10 @@
     return response.json();
   }).then((data) => {
     cars = data;
-    if (!cars.length) document.querySelectorAll(".inventory .filters, .inventory-button").forEach((element) => { element.style.display = "none"; });
+    if (!cars.length) document.querySelectorAll(".inv-filters, .inv-all").forEach((element) => { element.style.display = "none"; });
     render();
-    document.querySelectorAll(".inventory [data-filter]").forEach((button) => button.addEventListener("click", () => render(button.dataset.filter)));
-    const label = document.querySelector(".inventory .section-heading .eyebrow");
+    document.querySelectorAll(".inv-filters [data-filter]").forEach((button) => button.addEventListener("click", () => render(button.dataset.filter)));
+    const label = document.querySelector(".inv-head .eyebrow");
     if (label && cars.length) label.textContent = `Kuratierte Auswahl · ${cars.length} ${cars.length === 1 ? "Fahrzeug" : "Fahrzeuge"}`;
   }).catch(() => { grid.innerHTML = emptyState; });
 })();
