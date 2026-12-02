@@ -9,7 +9,7 @@
     const sync = () => {
       const chosen = segments.filter((segment) => segment.getAttribute("aria-pressed") === "true");
       const labels = chosen.map((segment) => segment.querySelector(".ep-label").textContent);
-      picked.textContent = labels.length ? `Gewählt: ${labels.join(", ")}` : "Noch keine Epoche gewählt.";
+      picked.textContent = labels.length ? DG_T("Gewählt: {list}", { list: labels.join(", ") }) : DG_T("Noch keine Epoche gewählt.");
       const epochs = chosen.map((segment) => segment.dataset.epoch);
       note.value = `Epoche: ${epochs.length ? epochs.join(", ") : "offen"}. ${budget.value}.`;
     };
@@ -59,8 +59,8 @@
   const validate = (step) => {
     const invalid = [...steps[step - 1].querySelectorAll("input, select, textarea")].find((field) => !field.checkValidity());
     if (!invalid) return true;
-    const label = invalid.closest("label")?.childNodes[0]?.textContent?.trim() || "Dieses Feld";
-    error.textContent = invalid.validity.valueMissing ? `Bitte ${label} angeben.` : `Bitte ${label} prüfen.`;
+    const label = invalid.closest("label")?.childNodes[0]?.textContent?.trim() || DG_T("Dieses Feld");
+    error.textContent = invalid.validity.valueMissing ? DG_T("Bitte {field} angeben.", { field: label }) : DG_T("Bitte {field} prüfen.", { field: label });
     error.hidden = false;
     invalid.focus();
     return false;
@@ -74,7 +74,7 @@
       mileage && (/^\d[\d\s'.]*$/.test(mileage) ? `${mileage} km` : mileage),
       current > 1 && wizard.querySelector('input[name="condition"]:checked')?.value
     ].filter(Boolean);
-    summary.textContent = parts.length ? parts.join(", ") : "Noch keine Angaben";
+    summary.textContent = parts.length ? parts.join(", ") : DG_T("Noch keine Angaben");
   };
 
   next.addEventListener("click", () => {
@@ -102,7 +102,7 @@
 
   photoInput.addEventListener("change", () => {
     const count = photoInput.files.length;
-    photoHint.textContent = count ? `${count} ${count === 1 ? "Foto" : "Fotos"} ausgewählt${count > 6 ? ", bitte höchstens 6" : ""}.` : photoHintDefault;
+    photoHint.textContent = count ? `${DG_T(count === 1 ? "{n} Foto ausgewählt" : "{n} Fotos ausgewählt", { n: count })}${count > 6 ? DG_T(", bitte höchstens 6") : ""}.` : photoHintDefault;
   });
 
   wizard.addEventListener("reset", () => {

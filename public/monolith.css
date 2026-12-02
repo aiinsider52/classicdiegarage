@@ -696,6 +696,14 @@
 .gh .gh-cta { padding: 13px 18px; color: #fff; background: var(--brand-red); border-radius: 3px; font: 650 14px/1 "Archivo", sans-serif; white-space: nowrap; transition: background .15s ease; }
 .gh .gh-cta:hover { background: var(--brand-red-dark); }
 .gh-call, .gh-toggle { display: none; }
+.gh .gh-nav > a, .gh .gh-cta { white-space: nowrap; }
+
+/* Language switch: plain codes in the top bar, names in the mobile sheet. */
+.gh .gh-lang { position: static; inset: auto; padding: 0; display: flex; flex-direction: row; align-items: center; gap: 0; background: none; border: 0; font: inherit; letter-spacing: 0; text-transform: none; }
+.gh-bar .gh-lang { margin-right: -7px; }
+.gh-bar .gh-lang a { padding: 6px 7px; color: rgba(255, 255, 255, .6); font: 600 11.5px/1 "Archivo", sans-serif; letter-spacing: .05em; }
+.gh-bar .gh-lang a:hover { color: #fff; }
+.gh-bar .gh-lang a[aria-current="true"] { color: #fff; box-shadow: inset 0 -2px 0 var(--brand-red); }
 
 @media (max-width: 960px) {
   .gh { top: 0; }
@@ -714,6 +722,9 @@
   .gh-sheet-extra { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
   .gh-sheet-extra a { color: var(--brand-steel); font: 500 16px/1.4 "Archivo", sans-serif; }
   .gh-sheet-extra a:first-child { color: var(--brand-red); font-weight: 700; font-size: 20px; }
+  .gh-sheet-extra .gh-lang-full { margin-top: 16px; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--brand-line); }
+  .gh-sheet-extra .gh-lang-full a { padding: 10px 14px; color: var(--brand-graphite); border: 1px solid var(--brand-line); border-radius: 3px; font: 600 15px/1 "Archivo", sans-serif; }
+  .gh-sheet-extra .gh-lang-full a[aria-current="true"] { color: #fff; background: var(--brand-graphite); border-color: var(--brand-graphite); }
   html.gh-locked { overflow: hidden; }
 }
 

@@ -14,5 +14,8 @@
     "helmet": "^8.1.0",
     "multer": "^2.0.1",
     "nodemailer": "^9.0.0"
+  },
+  "devDependencies": {
+    "parse5": "^7.3.0"
   }
 }

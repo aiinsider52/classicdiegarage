@@ -4,26 +4,31 @@ document.querySelectorAll(".lead-form").forEach((form) => {
   started.name = "formStarted";
   started.value = String(Date.now());
   form.appendChild(started);
+  const language = document.createElement("input");
+  language.type = "hidden";
+  language.name = "language";
+  language.value = window.DG_I18N.lang;
+  form.appendChild(language);
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const button = form.querySelector('button[type="submit"]') || form.querySelector("button");
     const status = form.querySelector(".form-success");
     const defaultButtonText = button.textContent;
     button.disabled = true;
-    button.textContent = "Wird gesendet...";
+    button.textContent = DG_T("Wird gesendet …");
     try {
       const files = [...form.querySelectorAll('input[type="file"]')].flatMap((input) => [...input.files]);
-      if (files.length > 6) throw new Error("Maximal 6 Fotos erlaubt");
-      if (files.some((file) => file.size > 8 * 1024 * 1024)) throw new Error("Ein Foto ist größer als 8 MB");
+      if (files.length > 6) throw new Error(DG_T("Maximal 6 Fotos erlaubt"));
+      if (files.some((file) => file.size > 8 * 1024 * 1024)) throw new Error(DG_T("Ein Foto ist größer als 8 MB"));
       const response = await fetch("/api/leads", { method: "POST", body: new FormData(form) });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Übertragung fehlgeschlagen");
-      status.textContent = `Anfrage ${result.id} erhalten. Wir melden uns persönlich.`;
+      if (!response.ok) throw new Error(DG_T(result.error || "Übertragung fehlgeschlagen"));
+      status.textContent = DG_T("Anfrage {id} erhalten. Wir melden uns persönlich.", { id: result.id });
       status.classList.add("show");
       form.reset();
       started.value = String(Date.now());
     } catch (error) {
-      status.textContent = `${error.message}. Bitte telefonisch kontaktieren.`;
+      status.textContent = `${error.message}. ${DG_T("Bitte telefonisch kontaktieren.")}`;
       status.classList.add("show");
     } finally {
       button.disabled = false;

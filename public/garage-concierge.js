@@ -4,14 +4,14 @@
   const PHONE = "071 278 60 60";
   const PHONE_HREF = "tel:+41712786060";
   const SERVICES = [
-    ["mechanik", "Mechanik & Wartung"],
-    ["reparatur", "Reparatur & Diagnose"],
-    ["reifen", "Reifenwechsel"],
-    ["reifenhotel", "Reifenhotel"],
-    ["detailing", "Detailing"],
-    ["restaurierung", "Restaurierung"],
-    ["pflege", "Pflege & Lagerung"],
-    ["saisoncheck", "Saison- & MFK-Check"]
+    ["mechanik", DG_N("Mechanik & Wartung")],
+    ["reparatur", DG_N("Reparatur & Diagnose")],
+    ["reifen", DG_N("Reifenwechsel")],
+    ["reifenhotel", DG_N("Reifenhotel")],
+    ["detailing", DG_N("Detailing")],
+    ["restaurierung", DG_N("Restaurierung")],
+    ["pflege", DG_N("Pflege & Lagerung")],
+    ["saisoncheck", DG_N("Saison- & MFK-Check")]
   ];
   // Service pages preselect their service when the visitor starts a booking.
   const PAGE_SERVICE = {
@@ -19,7 +19,7 @@
     reifenhotel: "reifenhotel", detailing: "detailing", restaurierung: "restaurierung", "oldtimer-service-roggwil": "restaurierung",
     "pflege-lagerung": "pflege", "saison-mfk-check": "saisoncheck"
   };
-  const pageService = PAGE_SERVICE[(location.pathname.match(/^\/services\/([^/.]+)/) || [])[1]] || "";
+  const pageService = PAGE_SERVICE[(window.DG_I18N.basePath.match(/^\/services\/([^/.]+)/) || [])[1]] || "";
   const carSlug = document.body.dataset.car && !document.body.dataset.car.includes("{{") ? document.body.dataset.car : "";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isSheet = () => window.matchMedia("(max-width: 600px)").matches;
@@ -31,6 +31,7 @@
   }).catch(() => {});
 
   const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
+  const tx = (text, vars) => escapeHtml(DG_T(text, vars));
   const chevron = '<svg class="gc-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 
   const root = document.createElement("section");
@@ -39,23 +40,23 @@
   root.innerHTML = `
     <button class="gc-launcher" type="button" aria-expanded="false" aria-controls="gc-panel">
       <span class="gc-launcher-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
-      <span class="gc-launcher-text"><strong>Fragen? Wir helfen.</strong><small>Persönliche Antwort aus Roggwil</small></span>
+      <span class="gc-launcher-text"><strong>${tx("Fragen? Wir helfen.")}</strong><small>${tx("Persönliche Antwort aus Roggwil")}</small></span>
     </button>
     <div class="gc-panel" id="gc-panel" role="dialog" aria-labelledby="gc-title" hidden>
       <header class="gc-head">
         <div class="gc-head-top">
           <span class="gc-brand" aria-hidden="true"><span>Classic Car</span><span>Die Garage</span></span>
-          <button class="gc-close" type="button" aria-label="Concierge schliessen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2"/></svg></button>
+          <button class="gc-close" type="button" aria-label="${tx("Concierge schliessen")}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2"/></svg></button>
         </div>
-        <h2 class="gc-title" id="gc-title">Guten Tag.</h2>
-        <p class="gc-sub">Wobei dürfen wir helfen?</p>
+        <h2 class="gc-title" id="gc-title">${tx("Guten Tag.")}</h2>
+        <p class="gc-sub">${tx("Wobei dürfen wir helfen?")}</p>
       </header>
-      <div class="gc-status"><span class="gc-dot" aria-hidden="true"></span><span>Werkstatt Roggwil TG</span><a href="${PHONE_HREF}">${PHONE}</a></div>
+      <div class="gc-status"><span class="gc-dot" aria-hidden="true"></span><span>${tx("Werkstatt Roggwil TG")}</span><a href="${PHONE_HREF}">${PHONE}</a></div>
       <div class="gc-body">
         <div class="gc-log" role="log" aria-live="polite"></div>
         <div class="gc-controls"></div>
       </div>
-      <footer class="gc-foot"><span>Persönliche Antwort, keine automatische Diagnose.</span><a href="/datenschutz">Datenschutz</a></footer>
+      <footer class="gc-foot"><span>${tx("Persönliche Antwort, keine automatische Diagnose.")}</span><a href="${DG_L("/datenschutz")}">${tx("Datenschutz")}</a></footer>
     </div>`;
   document.body.appendChild(root);
 
@@ -85,7 +86,7 @@
     setTimeout(() => { typing.remove(); bubble(text); resolve(); }, 420);
   });
 
-  const backRow = () => (state.history.length ? `<button class="gc-back" type="button" data-action="back">${chevron}Zurück</button>` : "");
+  const backRow = () => (state.history.length ? `<button class="gc-back" type="button" data-action="back">${chevron}${tx("Zurück")}</button>` : "");
   const render = (html) => {
     controls.innerHTML = `${html}${backRow()}`;
     scrollDown();
@@ -97,9 +98,9 @@
 
   const field = (spec) => {
     const required = spec.required === false ? "" : " required";
-    const label = `${escapeHtml(spec.label)}${spec.required === false ? ' <em>optional</em>' : ""}`;
+    const label = `${escapeHtml(spec.label)}${spec.required === false ? ` <em>${tx("optional")}</em>` : ""}`;
     if (spec.tag === "textarea") return `<label class="is-wide">${label}<textarea name="${spec.name}" rows="2" placeholder="${escapeHtml(spec.placeholder || "")}"${required}></textarea></label>`;
-    if (spec.tag === "select") return `<label${spec.wide ? ' class="is-wide"' : ""}>${label}<select name="${spec.name}">${spec.options.map((option) => `<option>${escapeHtml(option)}</option>`).join("")}</select></label>`;
+    if (spec.tag === "select") return `<label${spec.wide ? ' class="is-wide"' : ""}>${label}<select name="${spec.name}">${spec.options.map((option) => `<option value="${escapeHtml(option)}">${tx(option)}</option>`).join("")}</select></label>`;
     const extra = [spec.min && `min="${spec.min}"`, spec.autocomplete && `autocomplete="${spec.autocomplete}"`, spec.inputmode && `inputmode="${spec.inputmode}"`].filter(Boolean).join(" ");
     return `<label${spec.wide ? ' class="is-wide"' : ""}>${label}<input name="${spec.name}" type="${spec.type || "text"}" placeholder="${escapeHtml(spec.placeholder || "")}" ${extra}${required}></label>`;
   };
@@ -108,7 +109,7 @@
     mountTurnstile();
     controls.querySelector("input, textarea")?.focus({ preventScroll: true });
   };
-  const contactField = { label: "Telefon oder E-Mail", name: "contact", placeholder: "So erreichen wir Sie", wide: true, autocomplete: "email" };
+  const contactField = { label: DG_T("Telefon oder E-Mail"), name: "contact", placeholder: DG_T("So erreichen wir Sie"), wide: true, autocomplete: "email" };
   const tomorrow = () => { const date = new Date(); date.setDate(date.getDate() + 1); return date.toISOString().slice(0, 10); };
 
   const mountTurnstile = async () => {
@@ -135,67 +136,67 @@
       const items = [];
       if (carSlug) {
         const title = document.querySelector("#detail-heading")?.textContent?.trim();
-        items.push({ label: "Frage zu diesem Fahrzeug", hint: title || "Probefahrt, Zustand, Preis", action: "car" });
+        items.push({ label: DG_T("Frage zu diesem Fahrzeug"), hint: title || DG_T("Probefahrt, Zustand, Preis"), action: "car" });
       }
       items.push(
-        { label: "Werkstatttermin", hint: "Service, Reparatur, Reifen, Restaurierung", action: "workshop" },
-        { label: "Fahrzeug verkaufen", hint: "Unverbindliche Bewertung", action: "sell" },
-        { label: "Fahrzeug finden", hint: "Bestand ansehen oder Suchauftrag", action: "find" },
-        { label: "Direkt anrufen", hint: PHONE, action: "call" }
+        { label: DG_T("Werkstatttermin"), hint: DG_T("Service, Reparatur, Reifen, Restaurierung"), action: "workshop" },
+        { label: DG_T("Fahrzeug verkaufen"), hint: DG_T("Unverbindliche Bewertung"), action: "sell" },
+        { label: DG_T("Fahrzeug finden"), hint: DG_T("Bestand ansehen oder Suchauftrag"), action: "find" },
+        { label: DG_T("Direkt anrufen"), hint: PHONE, action: "call" }
       );
       menu(items);
     },
     workshop() {
       state.flow = "workshop";
       if (state.service) { steps.workshopForm(); return; }
-      say("Gerne. Welche Leistung brauchen Sie?").then(() => chips(SERVICES.map(([value, label]) => ({ label, value, action: "service" }))));
+      say(DG_T("Gerne. Welche Leistung brauchen Sie?")).then(() => chips(SERVICES.map(([value, label]) => ({ label: DG_T(label), value, action: "service" }))));
     },
     workshopForm() {
-      const label = SERVICES.find(([value]) => value === state.service)?.[1] || "Werkstatt";
-      say(`${label}: Nennen Sie uns Fahrzeug und Wunschtermin. Wir bestätigen den Termin persönlich.`).then(() => form({
+      const label = DG_T(SERVICES.find(([value]) => value === state.service)?.[1] || DG_N("Werkstatt"));
+      say(DG_T("{service}: Nennen Sie uns Fahrzeug und Wunschtermin. Wir bestätigen den Termin persönlich.", { service: label })).then(() => form({
         fields: [
-          { label: "Fahrzeug", name: "vehicle", placeholder: "Marke, Modell, Baujahr", wide: true },
-          { label: "Wunschtag", name: "appointmentDate", type: "date", min: tomorrow(), required: false },
-          { label: "Zeitfenster", name: "appointmentTime", tag: "select", options: ["Egal", "Vormittag", "Nachmittag"] },
+          { label: DG_T("Fahrzeug"), name: "vehicle", placeholder: DG_T("Marke, Modell, Baujahr"), wide: true },
+          { label: DG_T("Wunschtag"), name: "appointmentDate", type: "date", min: tomorrow(), required: false },
+          { label: DG_T("Zeitfenster"), name: "appointmentTime", tag: "select", options: [DG_N("Egal"), DG_N("Vormittag"), DG_N("Nachmittag")] },
           contactField,
-          { label: "Was soll gemacht werden?", name: "note", tag: "textarea", required: false, placeholder: "Geräusche, Warnleuchten, Servicefälligkeit" }
+          { label: DG_T("Was soll gemacht werden?"), name: "note", tag: "textarea", required: false, placeholder: DG_T("Geräusche, Warnleuchten, Servicefälligkeit") }
         ],
-        submit: "Termin anfragen"
+        submit: DG_T("Termin anfragen")
       }));
     },
     sell() {
       state.flow = "sell";
-      say("Erzählen Sie uns kurz vom Fahrzeug. Für Fotos und Details gibt es die ausführliche Bewertung.").then(() => form({
+      say(DG_T("Erzählen Sie uns kurz vom Fahrzeug. Für Fotos und Details gibt es die ausführliche Bewertung.")).then(() => form({
         fields: [
-          { label: "Fahrzeug", name: "vehicle", placeholder: "Marke, Modell, Baujahr", wide: true },
-          { label: "Kilometerstand", name: "mileage", placeholder: "z. B. 84 200", inputmode: "numeric", required: false },
-          { label: "Zustand", name: "condition", tag: "select", options: ["Fahrbereit", "Defekt", "Unfallwagen", "Nicht bekannt"] },
+          { label: DG_T("Fahrzeug"), name: "vehicle", placeholder: DG_T("Marke, Modell, Baujahr"), wide: true },
+          { label: DG_T("Kilometerstand"), name: "mileage", placeholder: DG_T("z. B. 84 200"), inputmode: "numeric", required: false },
+          { label: DG_T("Zustand"), name: "condition", tag: "select", options: [DG_N("Fahrbereit"), DG_N("Defekt"), DG_N("Unfallwagen"), DG_N("Nicht bekannt")] },
           contactField
         ],
-        submit: "Bewertung anfragen"
-      })).then(() => controls.querySelector(".gc-form").insertAdjacentHTML("afterend", '<a class="gc-link" href="/#ankauf">Ausführliche Bewertung mit Fotos</a>'));
+        submit: DG_T("Bewertung anfragen")
+      })).then(() => controls.querySelector(".gc-form").insertAdjacentHTML("afterend", `<a class="gc-link" href="${DG_L("/#ankauf")}">${tx("Ausführliche Bewertung mit Fotos")}</a>`));
     },
     find() {
       state.flow = "find";
-      say("Schauen Sie in den Bestand oder sagen Sie uns, was Sie suchen. Wir melden uns, sobald wir ein geprüftes Fahrzeug finden.").then(() => form({
+      say(DG_T("Schauen Sie in den Bestand oder sagen Sie uns, was Sie suchen. Wir melden uns, sobald wir ein geprüftes Fahrzeug finden.")).then(() => form({
         fields: [
-          { label: "Gesuchtes Fahrzeug", name: "vehicle", placeholder: "z. B. Mercedes 280 SL, 60er", wide: true },
-          { label: "Budget", name: "budget", tag: "select", options: ["Budget offen", "bis CHF 30 000", "CHF 30 000 bis 60 000", "CHF 60 000 bis 120 000", "über CHF 120 000"], wide: true },
+          { label: DG_T("Gesuchtes Fahrzeug"), name: "vehicle", placeholder: DG_T("z. B. Mercedes 280 SL, 60er"), wide: true },
+          { label: DG_T("Budget"), name: "budget", tag: "select", options: [DG_N("Budget offen"), DG_N("bis CHF 30 000"), DG_N("CHF 30 000 bis 60 000"), DG_N("CHF 60 000 bis 120 000"), DG_N("über CHF 120 000")], wide: true },
           contactField
         ],
-        submit: "Suchauftrag senden"
-      })).then(() => controls.querySelector(".gc-form").insertAdjacentHTML("afterend", '<a class="gc-link" href="/fahrzeuge">Aktuellen Bestand ansehen</a>'));
+        submit: DG_T("Suchauftrag senden")
+      })).then(() => controls.querySelector(".gc-form").insertAdjacentHTML("afterend", `<a class="gc-link" href="${DG_L("/fahrzeuge")}">${tx("Aktuellen Bestand ansehen")}</a>`));
     },
     car() {
       state.flow = "car";
       const title = document.querySelector("#detail-heading")?.textContent?.trim() || carSlug;
-      say(`Gerne zum ${title}. Was möchten Sie wissen?`).then(() => form({
+      say(DG_T("Gerne zum {car}. Was möchten Sie wissen?", { car: title })).then(() => form({
         fields: [
-          { label: "Ihr Anliegen", name: "urgency", tag: "select", options: ["Probefahrt vereinbaren", "Frage zum Zustand", "Frage zum Preis", "Inzahlungnahme"], wide: true },
+          { label: DG_T("Ihr Anliegen"), name: "urgency", tag: "select", options: [DG_N("Probefahrt vereinbaren"), DG_N("Frage zum Zustand"), DG_N("Frage zum Preis"), DG_N("Inzahlungnahme")], wide: true },
           contactField,
-          { label: "Nachricht", name: "note", tag: "textarea", required: false, placeholder: "Ihre Frage" }
+          { label: DG_T("Nachricht"), name: "note", tag: "textarea", required: false, placeholder: DG_T("Ihre Frage") }
         ],
-        submit: "Anfrage senden"
+        submit: DG_T("Anfrage senden")
       }));
     }
   };
@@ -229,13 +230,13 @@
     const data = Object.fromEntries(new FormData(formElement));
     const missing = [...formElement.querySelectorAll("[required]")].find((input) => !input.value.trim());
     if (missing) {
-      error.textContent = `Bitte ${missing.closest("label").childNodes[0].textContent.trim()} angeben.`;
+      error.textContent = DG_T("Bitte {field} angeben.", { field: missing.closest("label").childNodes[0].textContent.trim() });
       error.hidden = false;
       missing.focus();
       return;
     }
     if (!contactLooksValid(data.contact.trim())) {
-      error.textContent = "Bitte eine gültige E-Mail-Adresse oder Telefonnummer angeben.";
+      error.textContent = DG_T("Bitte eine gültige E-Mail-Adresse oder Telefonnummer angeben.");
       error.hidden = false;
       formElement.elements.contact.focus();
       return;
@@ -251,24 +252,24 @@
     }[state.flow];
 
     button.disabled = true;
-    button.textContent = "Wird gesendet …";
+    button.textContent = DG_T("Wird gesendet …");
     const payload = new FormData();
-    Object.entries({ ...lead, contact: data.contact, formStarted: String(Date.now() - 3000), "cf-turnstile-response": data["cf-turnstile-response"] || "" })
+    Object.entries({ ...lead, contact: data.contact, language: window.DG_I18N.lang, formStarted: String(Date.now() - 3000), "cf-turnstile-response": data["cf-turnstile-response"] || "" })
       .forEach(([key, value]) => { if (value) payload.append(key, value); });
     try {
       const response = await fetch("/api/leads", { method: "POST", body: payload });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || "Übertragung fehlgeschlagen");
+      if (!response.ok) throw new Error(result.error || DG_N("Übertragung fehlgeschlagen"));
       bubble(lead.vehicle || data.contact, true);
       controls.innerHTML = "";
       state.history = [];
-      await say(`Danke. Ihre Anfrage ${result.id} ist bei uns. Wir melden uns persönlich, in der Regel am nächsten Werktag.`);
-      menu([{ label: "Neue Anfrage", action: "restart" }, { label: "Direkt anrufen", hint: PHONE, action: "call" }]);
+      await say(DG_T("Danke. Ihre Anfrage {id} ist bei uns. Wir melden uns persönlich, in der Regel am nächsten Werktag.", { id: result.id }));
+      menu([{ label: DG_T("Neue Anfrage"), action: "restart" }, { label: DG_T("Direkt anrufen"), hint: PHONE, action: "call" }]);
     } catch (problem) {
-      error.innerHTML = `${escapeHtml(problem.message)}. Rufen Sie uns gern an: <a href="${PHONE_HREF}">${PHONE}</a>`;
+      error.innerHTML = `${tx(problem.message)}. ${tx("Rufen Sie uns gern an:")} <a href="${PHONE_HREF}">${PHONE}</a>`;
       error.hidden = false;
       button.disabled = false;
-      button.textContent = button.dataset.label || "Erneut senden";
+      button.textContent = button.dataset.label || DG_T("Erneut senden");
     }
   };
 

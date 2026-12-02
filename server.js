@@ -8,12 +8,22 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { getCars, saveCars, saveVehicleImage, hasBlob } = require("./storage");
+const i18n = require("./i18n/config.json");
 
 const app = express();
 const root = __dirname;
 const publicDir = path.join(root, "public");
 const baseUrl = String(process.env.PUBLIC_URL || "https://www.classiccardiegarage.autos").replace(/\/$/, "");
 const absoluteUrl = (value) => (/^https?:\/\//.test(value) ? value : `${baseUrl}${value.startsWith("/") ? "" : "/"}${value}`);
+// Translated pages live under /<path>/ (e.g. /en/leistungen); German is the default at /.
+const LANGUAGES = i18n.languages;
+const languageByPath = Object.fromEntries(LANGUAGES.filter((lang) => lang.path).map((lang) => [lang.path, lang]));
+const langUrlPath = (lang, urlPath) => (lang.path ? `/${lang.path}${urlPath === "/" ? "/" : urlPath}` : urlPath);
+const languageOf = (requestPath) => languageByPath[String(requestPath).split("/")[1]] || LANGUAGES[0];
+const notFoundPage = (lang) => {
+  const localized = lang.path ? path.join(publicDir, lang.path, "404.html") : "";
+  return localized && fs.existsSync(localized) ? localized : path.join(publicDir, "404.html");
+};
 const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
 // Vercel/Lambda package dir is read-only; only /tmp is writable.
 const writableRoot = isServerless ? path.join(os.tmpdir(), "die-garage") : root;
@@ -121,10 +131,10 @@ app.get("/api/cars/:slug", asyncRoute(async (req, res) => {
   res.json(publicCar(car));
 }));
 
-app.get("/fahrzeuge/:slug", asyncRoute(async (req, res) => {
+const renderCar = async (req, res, lang) => {
   const cars = await getCars();
   const car = cars.find((item) => item.slug === req.params.slug);
-  if (!car || !isPublic(car)) return res.status(404).sendFile(path.join(publicDir, "404.html"));
+  if (!car || !isPublic(car)) return res.status(404).sendFile(notFoundPage(lang));
   const visibleCar = publicCar(car);
   const vehicleSchema = {
     "@context": "https://schema.org",
@@ -145,13 +155,19 @@ app.get("/fahrzeuge/:slug", asyncRoute(async (req, res) => {
       seller: { "@type": "AutoDealer", name: "Classic Car die Garage GmbH", telephone: "+41712786060", address: "St. Gallerstrasse 29, 9325 Roggwil" }
     }
   };
-  const template = fs.readFileSync(path.join(root, "car.html"), "utf8")
-    .replaceAll("{{TITLE}}", escapeHtml(`${car.brand} ${car.model} kaufen | Classic Car die Garage GmbH`))
+  const templateFile = lang.path ? path.join(root, "i18n", "car", `${lang.code}.html`) : path.join(root, "car.html");
+  const template = fs.readFileSync(templateFile, "utf8")
+    .replaceAll("{{TITLE}}", escapeHtml(`${lang.carTitle.replace("{car}", `${car.brand} ${car.model}`)} | Classic Car die Garage GmbH`))
     .replaceAll("{{DESCRIPTION}}", escapeHtml(car.description))
     .replaceAll("{{SLUG}}", encodeURIComponent(car.slug))
     .replaceAll("{{OG_IMAGE}}", escapeHtml(absoluteUrl(car.image || "/assets/og-default.jpg")))
     .replaceAll("{{VEHICLE_SCHEMA}}", JSON.stringify(vehicleSchema).replace(/</g, "\\u003c"));
   res.type("html").send(template);
+};
+app.get("/fahrzeuge/:slug", asyncRoute((req, res) => renderCar(req, res, LANGUAGES[0])));
+app.get("/:lang/fahrzeuge/:slug", asyncRoute((req, res, next) => {
+  const lang = languageByPath[req.params.lang];
+  return lang ? renderCar(req, res, lang) : next();
 }));
 
 app.use("/api/admin", adminLimit, adminAuth);
@@ -229,6 +245,7 @@ app.post("/api/leads", leadLimit, upload.array("photos", 6), asyncRoute(async (r
     urgency: cleanText(req.body.urgency, 80),
     condition: cleanText(req.body.condition, 80),
     note: cleanText(req.body.note, 2000),
+    language: cleanText(req.body.language, 8),
     photos: storedPhotos
   };
   fs.writeFileSync(path.join(leadDir, `${lead.id}.json`), JSON.stringify(lead, null, 2));
@@ -266,7 +283,10 @@ app.post("/api/leads", leadLimit, upload.array("photos", 6), asyncRoute(async (r
 app.get("/sitemap.xml", asyncRoute(async (_, res) => {
   const staticPaths = ["/", "/fahrzeuge", "/werkstatt", "/ankauf", "/ueber-uns", "/kontakt", "/termin", "/leistungen", "/services/reparatur", "/services/mechanik-wartung", "/services/restaurierung", "/services/pflege-lagerung", "/services/reifenwechsel", "/services/reifenhotel", "/services/detailing", "/services/saison-mfk-check", "/services/ankauf", "/services/autoreparatur-roggwil", "/services/autoankauf-roggwil", "/services/oldtimer-service-roggwil", "/brands/porsche", "/brands/mercedes", "/brands/bmw", "/impressum", "/datenschutz"];
   const cars = (await getCars()).filter(isPublic);
-  const urls = [...staticPaths.map((url) => ({ url })), ...cars.map((car) => ({ url: `/fahrzeuge/${car.slug}`, lastmod: car.updatedAt }))];
+  const urls = LANGUAGES.flatMap((lang) => [
+    ...staticPaths.map((url) => ({ url: langUrlPath(lang, url) })),
+    ...cars.map((car) => ({ url: langUrlPath(lang, `/fahrzeuge/${car.slug}`), lastmod: car.updatedAt }))
+  ]);
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((entry) => `  <url><loc>${escapeXml(`${baseUrl}${entry.url}`)}</loc>${entry.lastmod ? `<lastmod>${escapeXml(entry.lastmod.slice(0, 10))}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
   res.type("application/xml").set("Cache-Control", "public, max-age=0, s-maxage=300").send(xml);
 }));
@@ -286,7 +306,7 @@ if (isServerless) {
 
 app.use((req, res, next) => {
   if (req.method === "GET" && req.accepts("html")) {
-    return res.status(404).sendFile(path.join(publicDir, "404.html"));
+    return res.status(404).sendFile(notFoundPage(languageOf(req.path)));
   }
   next();
 });

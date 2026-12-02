@@ -1,0 +1,59 @@
+{
+  "baseUrl": "https://www.classiccardiegarage.autos",
+  "languages": [
+    {
+      "code": "de",
+      "path": "",
+      "hreflang": "de",
+      "label": "DE",
+      "name": "Deutsch",
+      "locale": "de_CH",
+      "carTitle": "{car} kaufen"
+    },
+    {
+      "code": "en",
+      "path": "en",
+      "hreflang": "en",
+      "label": "EN",
+      "name": "English",
+      "locale": "en_GB",
+      "carTitle": "{car} for sale"
+    },
+    {
+      "code": "fr",
+      "path": "fr",
+      "hreflang": "fr",
+      "label": "FR",
+      "name": "Français",
+      "locale": "fr_CH",
+      "carTitle": "{car} à vendre"
+    },
+    {
+      "code": "it",
+      "path": "it",
+      "hreflang": "it",
+      "label": "IT",
+      "name": "Italiano",
+      "locale": "it_CH",
+      "carTitle": "{car} in vendita"
+    },
+    {
+      "code": "uk",
+      "path": "ua",
+      "hreflang": "uk",
+      "label": "UA",
+      "name": "Українська",
+      "locale": "uk_UA",
+      "carTitle": "{car}: купити"
+    },
+    {
+      "code": "ru",
+      "path": "ru",
+      "hreflang": "ru",
+      "label": "RU",
+      "name": "Русский",
+      "locale": "ru_RU",
+      "carTitle": "{car}: купить"
+    }
+  ]
+}

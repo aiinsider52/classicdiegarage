@@ -10,18 +10,18 @@ let category = "all";
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
 
 const card = (car, index) => `
-  <a class="car-card catalog-card status-${escapeHtml(car.statusKey)}" data-category="${escapeHtml(car.category)}" data-status="${escapeHtml(car.statusKey)}" href="/fahrzeuge/${encodeURIComponent(car.slug)}">
+  <a class="car-card catalog-card status-${escapeHtml(car.statusKey)}" data-category="${escapeHtml(car.category)}" data-status="${escapeHtml(car.statusKey)}" href="${DG_L(`/fahrzeuge/${encodeURIComponent(car.slug)}`)}">
     <div class="car-image">
       <img src="${escapeHtml(car.image)}" onerror="this.src='/assets/workshop.jpg'" alt="${escapeHtml(`${car.year} ${car.brand} ${car.model}`)}" loading="lazy">
-      <span class="catalog-status">${escapeHtml(car.status)}</span>
-      ${car.verified ? '<span class="catalog-verified">DG geprüft</span>' : ""}
+      <span class="catalog-status">${escapeHtml(DG_T(car.status))}</span>
+      ${car.verified ? `<span class="catalog-verified">${DG_T("DG geprüft")}</span>` : ""}
       <small class="catalog-lot">DG — ${String(index + 1).padStart(2, "0")}</small>
     </div>
     <div class="car-info">
       <p>${escapeHtml(car.year)} · ${escapeHtml(car.mileage)} · ${escapeHtml(car.power)}</p>
       <h3>${escapeHtml(car.brand)} ${escapeHtml(car.model)}</h3>
-      <div class="catalog-meta"><span>${escapeHtml(car.transmission || "Getriebe auf Anfrage")}</span><span>${escapeHtml(car.fuel || "Antrieb auf Anfrage")}</span></div>
-      <div class="catalog-price"><strong>${escapeHtml(car.price)}</strong><span>Details ansehen ↗</span></div>
+      <div class="catalog-meta"><span>${escapeHtml(car.transmission || DG_T("Getriebe auf Anfrage"))}</span><span>${escapeHtml(car.fuel || DG_T("Antrieb auf Anfrage"))}</span></div>
+      <div class="catalog-price"><strong>${escapeHtml(DG_T(car.price))}</strong><span>${DG_T("Details ansehen ↗")}</span></div>
     </div>
   </a>`;
 
@@ -38,10 +38,10 @@ const render = () => {
     if (sortFilter.value === "price-high") return (right.priceValue ?? -1) - (left.priceValue ?? -1);
     return 0;
   });
-  grid.innerHTML = visible.length ? visible.map(card).join("") : !cars.length ? '<div class="catalog-empty"><span>Bestand</span><h3>Neue Fahrzeuge in Vorbereitung.</h3><p>Jedes Fahrzeug wird vor der Veröffentlichung geprüft und dokumentiert. Suchen Sie ein bestimmtes Modell? Wir finden es für Sie.</p><a href="/kontakt">Suchauftrag senden</a> <a href="tel:+41712786060">071 278 60 60</a></div>' : '<div class="catalog-empty"><span>0 Fahrzeuge</span><h3>Keine passenden Fahrzeuge.</h3><p>Filter ändern oder Suchauftrag senden. Wir helfen persönlich weiter.</p><button type="button" id="empty-reset">Alle Fahrzeuge zeigen</button></div>';
+  grid.innerHTML = visible.length ? visible.map(card).join("") : !cars.length ? `<div class="catalog-empty"><span>${DG_T("Bestand")}</span><h3>${DG_T("Neue Fahrzeuge in Vorbereitung.")}</h3><p>${DG_T("Jedes Fahrzeug wird vor der Veröffentlichung geprüft und dokumentiert. Suchen Sie ein bestimmtes Modell? Wir finden es für Sie.")}</p><a href="${DG_L("/kontakt")}">${DG_T("Suchauftrag senden")}</a> <a href="tel:+41712786060">071 278 60 60</a></div>` : `<div class="catalog-empty"><span>${DG_T("0 Fahrzeuge")}</span><h3>${DG_T("Keine passenden Fahrzeuge.")}</h3><p>${DG_T("Filter ändern oder Suchauftrag senden. Wir helfen persönlich weiter.")}</p><button type="button" id="empty-reset">${DG_T("Alle Fahrzeuge zeigen")}</button></div>`;
   document.querySelector("#empty-reset")?.addEventListener("click", resetFilters);
   count.textContent = visible.length;
-  document.querySelector("#catalog-count-label").textContent = visible.length === 1 ? "Fahrzeug gefunden" : "Fahrzeuge gefunden";
+  document.querySelector("#catalog-count-label").textContent = visible.length === 1 ? DG_T("Fahrzeug gefunden") : DG_T("Fahrzeuge gefunden");
   resetButton.hidden = category === "all" && status === "all" && !query && sortFilter.value === "featured";
 };
 
@@ -68,6 +68,6 @@ fetch("/api/cars").then((response) => {
   if (!response.ok) throw new Error("Katalog nicht verfügbar");
   return response.json();
 }).then((data) => { cars = data; render(); }).catch(() => {
-  grid.innerHTML = '<p class="catalog-error">Fahrzeuge konnten nicht geladen werden. Bitte versuchen Sie es später erneut.</p>';
+  grid.innerHTML = `<p class="catalog-error">${DG_T("Fahrzeuge konnten nicht geladen werden. Bitte versuchen Sie es später erneut.")}</p>`;
   count.textContent = "0";
 });

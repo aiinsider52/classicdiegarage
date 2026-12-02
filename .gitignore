@@ -5,3 +5,4 @@ data/leads/*
 tmp/
 .vercel
 .env*.local
+i18n/work/

@@ -2,20 +2,23 @@
   const board = document.querySelector(".service-year .sy-board");
   if (!board) return;
 
-  const SHORT = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
-  const LONG = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+  const lang = window.DG_I18N.lang;
+  const monthNames = (month) => Array.from({ length: 12 }, (_, index) => new Intl.DateTimeFormat(lang, { month }).format(new Date(2024, index, 15)).replace(/\.$/, ""));
+  const SHORT = lang === "de" ? ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"] : monthNames("short");
+  const LONG = lang === "de" ? ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"] : monthNames("long");
+  const AND = ` ${DG_T("und")} `;
   const now = new Date().getMonth() + 1;
 
   // "3,4,10,11" -> "Mär–Apr und Okt–Nov"
   const describe = (months) => {
-    if (!months.length) return "Ganzjährig";
+    if (!months.length) return DG_T("Ganzjährig");
     const ranges = [];
     months.forEach((month) => {
       const last = ranges[ranges.length - 1];
       if (last && month === last[1] + 1) last[1] = month;
       else ranges.push([month, month]);
     });
-    return ranges.map(([from, to]) => (from === to ? SHORT[from - 1] : `${SHORT[from - 1]}–${SHORT[to - 1]}`)).join(" und ");
+    return ranges.map(([from, to]) => (from === to ? SHORT[from - 1] : `${SHORT[from - 1]}–${SHORT[to - 1]}`)).join(AND);
   };
 
   board.querySelector(`.sy-months [data-m="${now}"]`)?.classList.add("is-now");
@@ -31,21 +34,21 @@
     const current = peaks.includes(now);
     row.classList.toggle("is-current", current);
     const season = row.querySelector(".sy-season");
-    season.textContent = current ? `Jetzt: ${describe(peaks)}` : describe(peaks);
+    season.textContent = current ? DG_T("Jetzt: {season}", { season: describe(peaks) }) : describe(peaks);
     return { name: row.querySelector(".sy-name").textContent, peaks, current };
   });
 
   const note = board.querySelector(".sy-now");
   const currentNames = rows.filter((row) => row.current).map((row) => row.name);
   if (currentNames.length) {
-    note.textContent = `Im ${LONG[now - 1]} aktuell: ${currentNames.join(", ")}.`;
+    note.textContent = DG_T("Im {month} aktuell: {list}.", { month: LONG[now - 1], list: currentNames.join(", ") });
   } else {
     for (let step = 1; step <= 12; step += 1) {
       const month = ((now - 1 + step) % 12) + 1;
       const upcoming = rows.filter((row) => row.peaks.includes(month)).map((row) => row.name);
       if (upcoming.length) {
         const yearRound = rows.filter((row) => !row.peaks.length).map((row) => row.name);
-        note.textContent = `${LONG[now - 1]}: ${yearRound.join(" und ")} wie immer. Ab ${LONG[month - 1]} beginnt die Saison für ${upcoming.join(" und ")}.`;
+        note.textContent = DG_T("{month}: {yearRound} wie immer. Ab {next} beginnt die Saison für {upcoming}.", { month: LONG[now - 1], yearRound: yearRound.join(AND), next: LONG[month - 1], upcoming: upcoming.join(AND) });
         break;
       }
     }

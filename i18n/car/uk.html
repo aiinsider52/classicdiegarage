@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <link rel="canonical" href="https://www.classiccardiegarage.autos/ua/fahrzeuge/{{SLUG}}">
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="Classic Car die Garage GmbH">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:url" content="https://www.classiccardiegarage.autos/ua/fahrzeuge/{{SLUG}}">
+  <meta property="og:image" content="{{OG_IMAGE}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{{VEHICLE_SCHEMA}}</script>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/light.css"><link rel="stylesheet" href="/monolith.css">
+  <!-- i18n -->
+  <link rel="alternate" hreflang="de" href="https://www.classiccardiegarage.autos/fahrzeuge/{{SLUG}}">
+  <link rel="alternate" hreflang="en" href="https://www.classiccardiegarage.autos/en/fahrzeuge/{{SLUG}}">
+  <link rel="alternate" hreflang="fr" href="https://www.classiccardiegarage.autos/fr/fahrzeuge/{{SLUG}}">
+  <link rel="alternate" hreflang="it" href="https://www.classiccardiegarage.autos/it/fahrzeuge/{{SLUG}}">
+  <link rel="alternate" hreflang="uk" href="https://www.classiccardiegarage.autos/ua/fahrzeuge/{{SLUG}}">
+  <link rel="alternate" hreflang="ru" href="https://www.classiccardiegarage.autos/ru/fahrzeuge/{{SLUG}}">
+  <link rel="alternate" hreflang="x-default" href="https://www.classiccardiegarage.autos/fahrzeuge/{{SLUG}}">
+  <script src="/i18n/uk.js"></script>
+  <!-- /i18n -->
+</head>
+<body class="detail-body monolith-page" data-car="{{SLUG}}">
+  <header class="gh" id="top"><div class="gh-bar"><a href="https://maps.google.com/?q=St.+Gallerstrasse+29,+9325+Roggwil" target="_blank" rel="noopener">St. Gallerstrasse 29, 9325 Roggwil TG</a><span>Прийом за попереднім записом</span><a class="gh-bar-phone" href="tel:+41712786060">071 278 60 60</a></div><div class="gh-main"><a class="brand-mark" href="/ua/" aria-label="Classic Car die Garage, головна сторінка"><span class="brand-mark-word">Classic Car</span><span class="brand-mark-plate">Die Garage</span></a><nav class="gh-nav" id="site-navigation" aria-label="Головна навігація"><a href="/ua/leistungen">Послуги</a><a href="/ua/fahrzeuge" aria-current="page">Автомобілі</a><a href="/ua/ankauf">Продати авто</a><a href="/ua/ueber-uns">Про нас</a><a href="/ua/kontakt">Контакти</a><div class="gh-sheet-extra"><a href="tel:+41712786060">071 278 60 60</a><a href="https://maps.google.com/?q=St.+Gallerstrasse+29,+9325+Roggwil" target="_blank" rel="noopener">St. Gallerstrasse 29, 9325 Roggwil TG</a></div></nav><a class="gh-cta" href="/ua/termin">Записатися</a><a class="gh-call" href="tel:+41712786060" aria-label="Зателефонувати: 071 278 60 60"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z"/></svg></a><button class="gh-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Меню</button></div></header>
+  <main id="car-detail">
+    <section class="detail-hero">
+      <img id="detail-image" src="" alt="">
+      <div class="detail-overlay">
+        <p class="eyebrow" id="detail-status"></p>
+        <h1 id="detail-title"></h1>
+        <div><span id="detail-year"></span><span id="detail-mileage"></span><strong id="detail-price"></strong></div>
+      </div>
+    </section>
+    <section class="detail-content">
+      <div>
+        <p class="eyebrow dark">Профіль авто</p>
+        <h2 id="detail-heading"></h2>
+        <p class="detail-description" id="detail-description"></p>
+        <div class="spec-grid" id="spec-grid"></div>
+        <div class="equipment-list"><p class="eyebrow dark">Комплектація</p><div id="equipment-list"></div></div>
+      </div>
+      <aside class="detail-action">
+        <p class="eyebrow">Тест-драйв і консультація</p>
+        <h3>Відчуйте цей автомобіль.</h3>
+        <form class="lead-form" data-type="test-drive">
+          <input type="hidden" name="type" value="test-drive">
+          <input type="hidden" name="model" id="form-model">
+          <label>Контакти<input required name="contact" placeholder="Телефон або ел. пошта"></label>
+          <label>Бажаний час<input name="note" type="date"></label>
+          <label class="hp">Вебсайт<input name="website" tabindex="-1" autocomplete="off"></label>
+          <button class="button button-light">Записатися на тест-драйв</button>
+          <p class="form-success" role="status"></p>
+        </form>
+        <a class="report-link" href="/output/pdf/die-garage-fahrzeugexpertise.pdf" target="_blank">Відкрити експертизу PDF ↗</a>
+      </aside>
+    </section>
+    <section class="detail-gallery" id="detail-gallery" aria-label="Галерея авто"></section>
+    <section class="history-section">
+      <p class="eyebrow">Задокументовано</p>
+      <h2>Сервісна<em> історія.</em></h2>
+      <div id="service-history"></div>
+    </section>
+  </main>
+  <script src="/lead.js"></script>
+  <script src="/car.js"></script>
+<script src="/site-footer.js"></script></body>
+</html>
