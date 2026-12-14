@@ -1,6 +1,6 @@
 const fs = require("fs");
 const path = require("path");
-const { del, list, put } = require("@vercel/blob");
+const { del, get, list, put } = require("@vercel/blob");
 
 const root = __dirname;
 const carsFile = path.join(root, "data", "cars.json");
@@ -80,4 +80,115 @@ async function saveVehicleImage(file, slug) {
   return `/uploads/vehicles/${slug}/${filename}`;
 }
 
-module.exports = { getCars, saveCars, saveVehicleImage, hasBlob };
+/* ---------- Leads ----------
+   Every request is kept in Blob so nothing is lost when Telegram or e-mail fail.
+   Leads hold personal data: they are stored private when the store allows it,
+   otherwise public under an unguessable random suffix, and only listed with the token. */
+const leadPrefix = "leads/";
+const leadsDir = path.join(process.env.VERCEL ? "/tmp/die-garage" : root, "data", "leads");
+
+async function putPrivate(pathname, body, contentType) {
+  try {
+    const blob = await put(pathname, body, { access: "private", addRandomSuffix: true, contentType });
+    return { pathname: blob.pathname, url: blob.url, access: "private" };
+  } catch (error) {
+    // Stores created as public refuse private blobs; fall back to an unguessable public URL.
+    console.warn("Private blob upload failed, using public:", error.message);
+    const blob = await put(pathname, body, { access: "public", addRandomSuffix: true, contentType, cacheControlMaxAge: 60 });
+    return { pathname: blob.pathname, url: blob.url, access: "public" };
+  }
+}
+
+// Reads a blob whether the store keeps it private or public.
+async function readBlobBuffer(url) {
+  try {
+    const result = await get(url, { access: "private", useCache: false });
+    if (result) return Buffer.from(await new Response(result.stream).arrayBuffer());
+  } catch { /* public store: fall through */ }
+  const response = await fetch(`${url}${url.includes("?") ? "&" : "?"}v=${Date.now()}`, { cache: "no-store" });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return Buffer.from(await response.arrayBuffer());
+}
+
+// Saves the lead and its photos. Returns "blob", "local" or null (nowhere durable).
+async function saveLead(lead, files = []) {
+  if (hasBlob()) {
+    lead.photos = await Promise.all(files.map(async (file, index) => {
+      const extension = { "image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp" }[file.mimetype] || "";
+      const stored = await putPrivate(`${leadPrefix}${lead.id}/photo-${index + 1}${extension}`, file.buffer, file.mimetype);
+      return { ...stored, contentType: file.mimetype, name: safeName(file.originalname) };
+    }));
+    await putPrivate(`${leadPrefix}${lead.id}.json`, `${JSON.stringify(lead, null, 2)}\n`, "application/json");
+    return "blob";
+  }
+  if (process.env.VERCEL) return null;
+  fs.mkdirSync(leadsDir, { recursive: true });
+  lead.photos = files.map((file, index) => ({ name: safeName(file.originalname), contentType: file.mimetype, local: `${lead.id}-photo-${index + 1}` }));
+  files.forEach((file, index) => fs.writeFileSync(path.join(leadsDir, `${lead.id}-photo-${index + 1}`), file.buffer, { mode: 0o600 }));
+  fs.writeFileSync(path.join(leadsDir, `${lead.id}.json`), JSON.stringify(lead, null, 2), { mode: 0o600 });
+  return "local";
+}
+
+async function listLeadEntries() {
+  const entries = [];
+  let cursor;
+  do {
+    const page = await list({ prefix: leadPrefix, limit: 1000, cursor });
+    entries.push(...page.blobs);
+    cursor = page.hasMore ? page.cursor : undefined;
+  } while (cursor);
+  return entries;
+}
+
+// Newest first; one JSON per lead, the latest upload wins when a lead was updated.
+async function getLeads(limit = 200) {
+  if (!hasBlob()) {
+    if (!fs.existsSync(leadsDir)) return [];
+    return fs.readdirSync(leadsDir).filter((name) => name.endsWith(".json"))
+      .map((name) => JSON.parse(fs.readFileSync(path.join(leadsDir, name), "utf8")))
+      .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).slice(0, limit);
+  }
+  const latest = new Map();
+  (await listLeadEntries()).filter((blob) => /^leads\/DG-\d+[^/]*\.json$/.test(blob.pathname)).forEach((blob) => {
+    const id = blob.pathname.match(/^leads\/(DG-\d+)/)[1];
+    const known = latest.get(id);
+    if (!known || new Date(blob.uploadedAt) > new Date(known.uploadedAt)) latest.set(id, blob);
+  });
+  const newest = [...latest.values()].sort((a, b) => b.pathname.localeCompare(a.pathname)).slice(0, limit);
+  const leads = await Promise.all(newest.map(async (blob) => {
+    try {
+      return JSON.parse((await readBlobBuffer(blob.url)).toString("utf8"));
+    } catch (error) {
+      console.error("Lead read failed:", blob.pathname, error.message);
+      return null;
+    }
+  }));
+  return leads.filter(Boolean);
+}
+
+async function updateLead(id, changes) {
+  const lead = (await getLeads(1000)).find((item) => item.id === id);
+  if (!lead) return null;
+  const next = { ...lead, ...changes, updatedAt: new Date().toISOString() };
+  if (hasBlob()) {
+    const old = (await listLeadEntries()).filter((blob) => blob.pathname.startsWith(`${leadPrefix}${id}`) && blob.pathname.endsWith(".json")).map((blob) => blob.url);
+    await putPrivate(`${leadPrefix}${id}.json`, `${JSON.stringify(next, null, 2)}\n`, "application/json");
+    if (old.length) await del(old).catch((error) => console.error("Old lead cleanup failed:", error.message));
+  } else {
+    fs.writeFileSync(path.join(leadsDir, `${id}.json`), JSON.stringify(next, null, 2), { mode: 0o600 });
+  }
+  return next;
+}
+
+// Streams one stored photo of a lead (for the admin inbox).
+async function readLeadPhoto(lead, index) {
+  const photo = (lead.photos || [])[index];
+  if (!photo || typeof photo !== "object") return null;
+  if (photo.local) {
+    const file = path.join(leadsDir, photo.local);
+    return fs.existsSync(file) ? { contentType: photo.contentType, body: fs.readFileSync(file) } : null;
+  }
+  return photo.url ? { contentType: photo.contentType, body: await readBlobBuffer(photo.url) } : null;
+}
+
+module.exports = { getCars, saveCars, saveVehicleImage, hasBlob, saveLead, getLeads, updateLead, readLeadPhoto };

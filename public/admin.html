@@ -23,8 +23,16 @@
   <div class="admin-app" id="admin-app" hidden>
     <header class="admin-header">
       <a href="/" class="admin-brand"><span>DG</span><strong>Die Garage</strong><small>Fahrzeugverwaltung</small></a>
+      <nav class="admin-tabs" aria-label="Bereiche"><button type="button" data-view="cars" class="active">Fahrzeuge</button><button type="button" data-view="leads">Anfragen <b id="lead-badge" hidden></b></button></nav>
       <div><span id="storage-status">Speicher wird geprüft</span><a href="/fahrzeuge" target="_blank">Katalog öffnen ↗</a><button id="logout-button">Abmelden</button></div>
     </header>
+    <section class="admin-leads" id="leads-view" hidden aria-labelledby="leads-title">
+      <div class="admin-leads-head">
+        <div><p class="admin-kicker">Eingang</p><h1 id="leads-title">Anfragen</h1></div>
+        <div class="admin-lead-filters" role="group" aria-label="Anfragen filtern"><button type="button" data-lead-filter="offen" class="active">Offen</button><button type="button" data-lead-filter="erledigt">Erledigt</button><button type="button" data-lead-filter="all">Alle</button><button type="button" id="leads-refresh">Aktualisieren</button></div>
+      </div>
+      <div class="admin-lead-list" id="lead-list"><p class="admin-empty">Anfragen werden geladen …</p></div>
+    </section>
     <main class="admin-shell">
       <section class="admin-overview" aria-labelledby="overview-title">
         <div><p class="admin-kicker">Bestand / Cockpit</p><h1 id="overview-title">Fahrzeuge<br><span>publizieren.</span></h1></div>
@@ -111,5 +119,6 @@
     </main>
   </div>
   <script src="/admin.js"></script>
+  <script src="/admin-leads.js"></script>
 </body>
 </html>

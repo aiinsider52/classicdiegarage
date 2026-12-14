@@ -7,7 +7,7 @@ const crypto = require("crypto");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { getCars, saveCars, saveVehicleImage, hasBlob } = require("./storage");
+const { getCars, saveCars, saveVehicleImage, hasBlob, saveLead, getLeads, updateLead, readLeadPhoto } = require("./storage");
 const i18n = require("./i18n/config.json");
 
 const app = express();
@@ -27,10 +27,6 @@ const notFoundPage = (lang) => {
 const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
 // Vercel/Lambda package dir is read-only; only /tmp is writable.
 const writableRoot = isServerless ? path.join(os.tmpdir(), "die-garage") : root;
-const uploadDir = path.join(writableRoot, "uploads");
-const leadDir = path.join(writableRoot, "data", "leads");
-fs.mkdirSync(uploadDir, { recursive: true });
-fs.mkdirSync(leadDir, { recursive: true });
 
 app.set("trust proxy", 1);
 app.use(helmet({ contentSecurityPolicy: false }));
@@ -122,6 +118,52 @@ const isPublic = (car) => car.published !== false && car.verified === true;
 const publicCar = ({ vinPrivate, ...car }) => ({ ...car, vin: maskVin(vinPrivate || car.vin) });
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
 const escapeXml = (value) => escapeHtml(value);
+
+/* ---------- Lead notifications ---------- */
+const LEAD_TYPES = {
+  "sell-car": ["🚗", "Auto verkaufen"], appointment: ["🔧", "Werkstatttermin"], workshop: ["🔧", "Werkstatttermin"],
+  "search-request": ["🔎", "Suchauftrag"], "vehicle-inquiry": ["💬", "Frage zu Fahrzeug"], "test-drive": ["🏁", "Probefahrt"],
+  contact: ["✉️", "Kontaktanfrage"], general: ["✉️", "Anfrage"]
+};
+const LANGUAGE_NAMES = { de: "Deutsch", en: "Englisch", fr: "Französisch", it: "Italienisch", uk: "Ukrainisch", ru: "Russisch" };
+const leadMessage = (lead, photoCount) => {
+  const [icon, title] = LEAD_TYPES[lead.type] || LEAD_TYPES.general;
+  const vehicle = lead.vehicle || [lead.year, lead.brand, lead.model].filter(Boolean).join(" ");
+  const when = [lead.appointmentDate && new Date(`${lead.appointmentDate}T12:00:00`).toLocaleDateString("de-CH", { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" }), lead.appointmentTime].filter(Boolean).join(", ");
+  const rows = [
+    ["Kontakt", lead.contact], ["Fahrzeug", vehicle], ["Kilometer", lead.mileage && (/^\d[\d\s'.]*$/.test(lead.mileage) ? `${lead.mileage} km` : lead.mileage)],
+    ["Zustand", lead.condition], [lead.type === "sell-car" ? "Verkaufsart" : "Leistung", lead.service], ["Wunschtermin", when], [lead.type === "sell-car" ? "Zeitrahmen" : "Anliegen", lead.urgency],
+    ["Nachricht", lead.note], ["Fotos", photoCount ? `${photoCount}` : ""],
+    ["Sprache", lead.language && lead.language !== "de" ? LANGUAGE_NAMES[lead.language] || lead.language : ""]
+  ].filter(([, value]) => value);
+  const stamp = new Date(lead.createdAt).toLocaleString("de-CH", { timeZone: "Europe/Zurich", dateStyle: "short", timeStyle: "short" });
+  const html = [`${icon} <b>${escapeHtml(title)}</b>${vehicle ? ` · ${escapeHtml(vehicle)}` : ""}`, "",
+    ...rows.map(([label, value]) => `<b>${escapeHtml(label)}:</b> ${escapeHtml(value)}`), "",
+    `<i>${escapeHtml(lead.id)} · ${escapeHtml(stamp)}</i>`].join("\n");
+  const text = [`${title}${vehicle ? ` – ${vehicle}` : ""}`, "", ...rows.map(([label, value]) => `${label}: ${value}`), "", `${lead.id} · ${stamp}`, lead.page ? `Seite: ${lead.page}` : ""].join("\n").trim();
+  return { html, text, subject: `Neue Anfrage: ${title}${vehicle ? ` – ${vehicle}` : ""} (${lead.id})` };
+};
+const telegram = async (method, body) => {
+  const response = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/${method}`, { method: "POST", ...(body instanceof FormData ? { body } : { headers: { "content-type": "application/json" }, body: JSON.stringify(body) }) });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || !result.ok) throw new Error(`${method}: ${result.description || `HTTP ${response.status}`}`);
+  return result;
+};
+// Text first (so the lead arrives even if photos fail), then the photos as one album.
+const sendTelegramLead = async (html, files) => {
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+  await telegram("sendMessage", { chat_id: chatId, text: html, parse_mode: "HTML", disable_web_page_preview: true });
+  if (!files.length) return;
+  try {
+    const form = new FormData();
+    form.append("chat_id", chatId);
+    form.append("media", JSON.stringify(files.map((_, index) => ({ type: "photo", media: `attach://photo${index}` }))));
+    files.forEach((file, index) => form.append(`photo${index}`, new Blob([file.buffer], { type: file.mimetype }), file.originalname || `photo${index}.jpg`));
+    await telegram(files.length > 1 ? "sendMediaGroup" : "sendPhoto", files.length > 1 ? form : (() => { const single = new FormData(); single.append("chat_id", chatId); single.append("photo", new Blob([files[0].buffer], { type: files[0].mimetype }), files[0].originalname || "photo.jpg"); return single; })());
+  } catch (error) {
+    console.error("Telegram photos failed:", error.message);
+  }
+};
 
 app.get("/api/cars", asyncRoute(async (_, res) => res.json((await getCars()).filter(isPublic).map(publicCar))));
 app.get("/api/cars/:slug", asyncRoute(async (req, res) => {
@@ -221,16 +263,11 @@ app.post("/api/leads", leadLimit, upload.array("photos", 6), asyncRoute(async (r
     if (!verification.success) return res.status(400).json({ error: "Spam-Schutz konnte nicht bestätigt werden" });
   }
 
-  const storedPhotos = (req.files || []).map((file) => {
-    const extension = { "image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp" }[file.mimetype] || "";
-    const filename = `${crypto.randomUUID()}${extension}`;
-    if (!isServerless) fs.writeFileSync(path.join(uploadDir, filename), file.buffer, { mode: 0o600 });
-    return filename;
-  });
-
+  const files = req.files || [];
   const lead = {
     id: `DG-${Date.now()}`,
     createdAt: new Date().toISOString(),
+    status: "neu",
     ip: req.ip,
     type: cleanText(req.body.type || "general", 40),
     service: cleanText(req.body.service, 120),
@@ -246,24 +283,28 @@ app.post("/api/leads", leadLimit, upload.array("photos", 6), asyncRoute(async (r
     condition: cleanText(req.body.condition, 80),
     note: cleanText(req.body.note, 2000),
     language: cleanText(req.body.language, 8),
-    photos: storedPhotos
+    page: cleanText(req.get("referer"), 300),
+    photos: []
   };
-  fs.writeFileSync(path.join(leadDir, `${lead.id}.json`), JSON.stringify(lead, null, 2));
-  const text = Object.entries(lead).map(([key, value]) => `${key}: ${Array.isArray(value) ? value.join(", ") : value}`).join("\n");
 
+  // Keep the lead first, then notify: a failed notification must never lose a customer.
+  let stored = null;
+  try { stored = await saveLead(lead, files); } catch (error) { console.error(`${lead.id} storage failed:`, error.message); }
+
+  const message = leadMessage(lead, files.length);
   const deliveries = [];
   const deliveryErrors = [];
   if (process.env.SMTP_HOST && process.env.LEAD_EMAIL) deliveries.push((async () => {
     try {
       const transport = nodemailer.createTransport({ host: process.env.SMTP_HOST, port: Number(process.env.SMTP_PORT || 587), secure: Number(process.env.SMTP_PORT) === 465, auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } });
-      await transport.sendMail({ from: process.env.SMTP_USER, to: process.env.LEAD_EMAIL, subject: `${lead.id}: Neue Anfrage`, text, attachments: (req.files || []).map((file) => ({ filename: file.originalname, content: file.buffer, contentType: file.mimetype })) });
+      const replyTo = /@/.test(lead.contact) ? lead.contact : undefined;
+      await transport.sendMail({ from: process.env.SMTP_FROM || process.env.SMTP_USER, to: process.env.LEAD_EMAIL, replyTo, subject: message.subject, text: message.text, attachments: files.map((file) => ({ filename: file.originalname, content: file.buffer, contentType: file.mimetype })) });
       return "email";
     } catch (error) { deliveryErrors.push(`email: ${error.message}`); return null; }
   })());
   if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) deliveries.push((async () => {
     try {
-      const response = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ chat_id: process.env.TELEGRAM_CHAT_ID, text }) });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      await sendTelegramLead(message.html, files);
       return "telegram";
     } catch (error) { deliveryErrors.push(`telegram: ${error.message}`); return null; }
   })());
@@ -275,9 +316,27 @@ app.post("/api/leads", leadLimit, upload.array("photos", 6), asyncRoute(async (r
     } catch (error) { deliveryErrors.push(`crm: ${error.message}`); return null; }
   })());
   const delivered = (await Promise.all(deliveries)).filter(Boolean);
-  if (!delivered.length && isServerless) return res.status(503).json({ error: "Online-Anfragen sind noch nicht mit E-Mail, Telegram oder CRM verbunden", id: lead.id });
   if (deliveryErrors.length) console.error(`${lead.id} delivery errors:`, deliveryErrors.join("; "));
-  res.json({ ok: true, id: lead.id, delivered: delivered.length ? delivered : ["local"] });
+  if (!delivered.length && !stored) return res.status(503).json({ error: "Online-Anfragen sind noch nicht mit E-Mail, Telegram oder CRM verbunden", id: lead.id });
+  res.json({ ok: true, id: lead.id, delivered: [...delivered, ...(stored ? [stored] : [])] });
+}));
+
+app.get("/api/admin/leads", asyncRoute(async (_, res) => {
+  const leads = await getLeads();
+  res.set("Cache-Control", "private, no-store").json(leads.map(({ photos = [], ...lead }) => ({ ...lead, photoCount: photos.length })));
+}));
+app.patch("/api/admin/leads/:id", asyncRoute(async (req, res) => {
+  const status = ["neu", "in Arbeit", "erledigt"].includes(req.body.status) ? req.body.status : null;
+  if (!status) return res.status(400).json({ error: "Status ungültig" });
+  const lead = await updateLead(req.params.id, { status });
+  if (!lead) return res.status(404).json({ error: "Anfrage nicht gefunden" });
+  res.json({ ok: true, status: lead.status });
+}));
+app.get("/api/admin/leads/:id/photos/:index", asyncRoute(async (req, res) => {
+  const lead = (await getLeads(1000)).find((item) => item.id === req.params.id);
+  const photo = lead && await readLeadPhoto(lead, Number(req.params.index));
+  if (!photo) return res.sendStatus(404);
+  res.set("Cache-Control", "private, max-age=3600").type(photo.contentType || "image/jpeg").send(photo.body);
 }));
 
 app.get("/sitemap.xml", asyncRoute(async (_, res) => {

@@ -103,6 +103,7 @@ const loadAdmin = async () => {
   app.hidden = false;
   renderList();
   fillForm(cars[0] || {});
+  window.loadLeads?.();
 };
 
 loginForm.addEventListener("submit", async (event) => {
