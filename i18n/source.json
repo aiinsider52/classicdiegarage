@@ -255,7 +255,7 @@
     "type": "text"
   },
   {
-    "key": "Vom Stern.<br><em>Zur Straße.</em>",
+    "key": "Vom Stern.<br><em>Zur Strasse.</em>",
     "where": "brands/mercedes.html",
     "type": "html"
   },
@@ -435,7 +435,7 @@
     "type": "text"
   },
   {
-    "key": "Auf der Produktionsdomain kann Plausible Analytics eingesetzt werden. Plausible arbeitet ohne Cookies und dient ausschließlich der aggregierten Reichweitenmessung.",
+    "key": "Auf der Produktionsdomain kann Plausible Analytics eingesetzt werden. Plausible arbeitet ohne Cookies und dient ausschliesslich der aggregierten Reichweitenmessung.",
     "where": "datenschutz.html",
     "type": "text"
   },
@@ -1020,7 +1020,7 @@
     "type": "html"
   },
   {
-    "key": "Detailing, Saisoncheck, sichere Einlagerung und regelmäßige Bewegungsfahrten.",
+    "key": "Detailing, Saisoncheck, sichere Einlagerung und regelmässige Bewegungsfahrten.",
     "where": "index.html",
     "type": "text"
   },
@@ -1225,7 +1225,7 @@
     "type": "text"
   },
   {
-    "key": "Zwei Personen schließen den Fahrzeugverkauf mit Handschlag, Dokumenten und Autoschlüssel ab",
+    "key": "Zwei Personen schliessen den Fahrzeugverkauf mit Handschlag, Dokumenten und Autoschlüssel ab",
     "where": "index.html",
     "type": "text"
   },
@@ -1640,7 +1640,7 @@
     "type": "text"
   },
   {
-    "key": "Bereit halten, sicher einlagern, regelmäßig betreuen.",
+    "key": "Bereit halten, sicher einlagern, regelmässig betreuen.",
     "where": "leistungen.html",
     "type": "text"
   },
@@ -2120,7 +2120,7 @@
     "type": "html"
   },
   {
-    "key": "Regelmäßige Wartung und präzise Mechanik für moderne Fahrzeuge, Youngtimer und Klassiker.",
+    "key": "Regelmässige Wartung und präzise Mechanik für moderne Fahrzeuge, Youngtimer und Klassiker.",
     "where": "services/mechanik-wartung.html",
     "type": "text"
   },
@@ -2155,7 +2155,7 @@
     "type": "text"
   },
   {
-    "key": "Bremsanlage, Verschleiß und Flüssigkeit kontrollieren.",
+    "key": "Bremsanlage, Verschleiss und Flüssigkeit kontrollieren.",
     "where": "services/mechanik-wartung.html",
     "type": "text"
   },
@@ -2330,7 +2330,7 @@
     "type": "text"
   },
   {
-    "key": "Regelmäßige Bewegung nach individueller Vereinbarung.",
+    "key": "Regelmässige Bewegung nach individueller Vereinbarung.",
     "where": "services/pflege-lagerung.html",
     "type": "text"
   },
