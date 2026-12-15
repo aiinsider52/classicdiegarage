@@ -19,7 +19,7 @@ document.querySelectorAll(".lead-form").forEach((form) => {
     try {
       const files = [...form.querySelectorAll('input[type="file"]')].flatMap((input) => [...input.files]);
       if (files.length > 6) throw new Error(DG_T("Maximal 6 Fotos erlaubt"));
-      if (files.some((file) => file.size > 8 * 1024 * 1024)) throw new Error(DG_T("Ein Foto ist größer als 8 MB"));
+      if (files.some((file) => file.size > 8 * 1024 * 1024)) throw new Error(DG_T("Ein Foto ist grösser als 8 MB"));
       const response = await fetch("/api/leads", { method: "POST", body: new FormData(form) });
       const result = await response.json();
       if (!response.ok) throw new Error(DG_T(result.error || "Übertragung fehlgeschlagen"));

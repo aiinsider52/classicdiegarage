@@ -455,7 +455,7 @@
     "type": "html"
   },
   {
-    "key": "Occasionen & Fahrzeuge kaufen Roggwil | Classic Car die Garage GmbH",
+    "key": "Occasionen & Fahrzeuge Roggwil | Classic Car die Garage GmbH",
     "where": "fahrzeuge.html",
     "type": "text"
   },
@@ -1440,7 +1440,7 @@
     "type": "text"
   },
   {
-    "key": "„Wir verkaufen keine Träume. Wir sorgen dafür, dass man sie fahren kann.“",
+    "key": "«Wir verkaufen keine Träume. Wir sorgen dafür, dass man sie fahren kann.»",
     "where": "index.html",
     "type": "text"
   },
@@ -3055,7 +3055,7 @@
     "type": "text"
   },
   {
-    "key": "„Gute Arbeit beginnt mit ehrlicher Einschätzung.“",
+    "key": "«Gute Arbeit beginnt mit ehrlicher Einschätzung.»",
     "where": "ueber-uns.html",
     "type": "text"
   },
@@ -3735,7 +3735,7 @@
     "type": "js"
   },
   {
-    "key": "Ein Foto ist größer als 8 MB",
+    "key": "Ein Foto ist grösser als 8 MB",
     "where": "js",
     "type": "js"
   },
